@@ -7,6 +7,7 @@ import banner from '../assets/banner.png';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import ScrollInView from "./ScrollView";
+import LoopScrollMotion from "./LoopScrollMotion";
 
 const BackgroundVideoHero = () => {
     useEffect(() => {

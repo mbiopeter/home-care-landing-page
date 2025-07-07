@@ -17,25 +17,26 @@ const ScrollInView = ({
 
     const getInitialPosition = () => {
         switch (direction) {
-        case 'right':
-            return { x: distance, y: 0 };
-        case 'top':
-            return { x: 0, y: -distance };
-        case 'bottom':
-            return { x: 0, y: distance };
-        case 'left':
-        default:
-            return { x: -distance, y: 0 };
+            case 'right':
+                return { x: distance, y: 0 };
+            case 'top':
+                return { x: 0, y: -distance };
+            case 'bottom':
+                return { x: 0, y: distance };
+            case 'left':
+            default:
+                return { x: -distance, y: 0 };
         }
     };
 
     return (
         <motion.div
             ref={ref}
-            initial={getInitialPosition()}
+            initial={{ ...getInitialPosition(), opacity: 0 }}
             animate={inView ? { x: 0, y: 0, opacity: 1 } : { opacity: 0 }}
             transition={{ delay, duration, ease: 'easeOut' }}
-            className={className}>
+            className={className}
+        >
             {children}
         </motion.div>
     );

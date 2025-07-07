@@ -70,7 +70,7 @@ const Upbar = () => {
                     {menuItems.map((item, index) => (
                         <div
                             key={index}
-                            className="flex h-full h-10 py-3 items-center space-x-[2px] cursor-pointer hover:text-blue-700 relative"
+                            className="flex h-full py-3 items-center space-x-[2px] cursor-pointer hover:text-blue-700 relative"
                             onMouseEnter={() => setActiveMenu(item.title)}
                             onMouseLeave={() => setActiveMenu(null)}>
                             <span>{item.title}</span>
