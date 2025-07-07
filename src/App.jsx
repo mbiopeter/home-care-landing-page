@@ -1,11 +1,21 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { PrimeReactProvider } from "primereact/api";
-import Home from "./pages/Home";
-import Upbar from "./components/Upbar";
-import Footer from "./components/Footer";
-import ArrowUpwardOutlinedIcon from '@mui/icons-material/ArrowUpwardOutlined';
+import ArrowUpwardOutlinedIcon from "@mui/icons-material/ArrowUpwardOutlined";
 
+// Lazy-loaded components
+const Home = lazy(() => import("./pages/Home"));
+const Upbar = lazy(() => import("./components/Upbar"));
+const Footer = lazy(() => import("./components/Footer"));
+
+// Spinner component
+const Spinner = () => (
+  <div className="fixed inset-0 flex items-center justify-center bg-white z-[99999]">
+    <div className="w-12 h-12 border-6 border-blue-500 border-t-transparent rounded-full animate-spin" />
+  </div>
+);
+
+// Scroll-to-top button
 const Scroller = () => {
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -27,15 +37,14 @@ function App() {
   const [showUpbar, setShowUpbar] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
 
+  // Hide/show Upbar based on scroll direction
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        // Scrolling down
         setShowUpbar(false);
       } else {
-        // Scrolling up
         setShowUpbar(true);
       }
 
@@ -43,19 +52,20 @@ function App() {
     };
 
     window.addEventListener("scroll", handleScroll);
-
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScrollY]);
 
   return (
     <PrimeReactProvider>
       <Router>
-        <Upbar visible={showUpbar} />
-        <Routes>
-          <Route path="/" element={<Home />} />
-        </Routes>
-        <Footer />
-        <Scroller />
+        <Suspense fallback={<Spinner />}>
+          <Upbar visible={showUpbar} />
+          <Routes>
+            <Route path="/" element={<Home />} />
+          </Routes>
+          <Footer />
+          <Scroller />
+        </Suspense>
       </Router>
     </PrimeReactProvider>
   );
