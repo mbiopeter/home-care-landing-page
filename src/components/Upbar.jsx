@@ -62,7 +62,7 @@ const Upbar = () => {
             </div>
 
             {/* Main nav */}
-            <div className="hidden lg:flex justify-between items-center px-6 h-15 border-t border-gray-400 text-sm relative z-10">
+            <div className="hidden sticky top-0 left-0 lg:flex justify-between items-center px-6 h-15 border-t border-gray-400 text-sm  z-10">
                 <div className="text-2xl font-bold text-gray-800">
                     Clockincare<span className="text-blue-600">®</span>
                 </div>

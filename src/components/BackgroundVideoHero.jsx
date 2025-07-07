@@ -42,7 +42,7 @@ const BackgroundVideoHero = () => {
                             </button>
                         </ScrollInView>
                         <ScrollInView direction="bottom" delay={0.4}>
-                            <a href="https://www.youtube.com/watch?v=lyarTqi5B_Y&t=8s" className="glightbox text-[12px] md:text-[16px] flex flex-row text-nowrap gap-2 px-2 py-2 md:py-3 md:px-5 cursor-pointer text-white rounded-full shadow-lg bg-[#031539] items-center">
+                            <a href="https://youtu.be/lyarTqi5B_Y?si=4HZmsJhGGMRoOtAM" className="glightbox text-[12px] md:text-[16px] flex flex-row text-nowrap gap-2 px-2 py-2 md:py-3 md:px-5 cursor-pointer text-white rounded-full shadow-lg bg-[#031539] items-center">
                                 Watch a Video
                                 <PlayArrowIcon />
                             </a>
