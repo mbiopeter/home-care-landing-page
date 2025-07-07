@@ -25,9 +25,9 @@ const BackgroundVideoHero = () => {
     };
 
     return (
-        <div className="relative w-full h-[80vh] overflow-hidden">
+        <div className="relative w-full h-[100vh] overflow-hidden">
             <video className="absolute top-0 left-0 w-full h-full object-cover" src={video} autoPlay loop muted playsInline  onEnded={handleVideoEnd}/>
-            <div className="absolute z-1 pr-5 pl-5 md:pl-10 lg:pl-20 lg:pr-0 inset-0  bg-[linear-gradient(to_bottom_right,#1B0352E8,#E7FFF656)]  flex justify-between items-center">
+            <div className="absolute top-20 z-1 pr-5 pl-5 md:pl-10 lg:pl-20 lg:pr-0 inset-0  bg-[linear-gradient(to_bottom_right,#1B0352E8,#E7FFF656)]  flex justify-between items-center">
                 <div className="flex flex-col gap-5 lg:max-w-[70%]">
                     <ScrollInView direction="left">
                         <h1 className="text-white font-bold text-[22px] md:text-[40px] lg:text-[50px]">
