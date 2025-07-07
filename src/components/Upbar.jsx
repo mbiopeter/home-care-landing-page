@@ -14,7 +14,7 @@ const menuItems = [
 ];
 
 
-const Upbar = () => {
+const Upbar = ({visible }) => {
     const [activeMenu, setActiveMenu] = useState(null);
     const [isSearch, setIsSearch] = useState(false);
     const [openMenu, setOpenMenu] = useState(false);
@@ -31,7 +31,7 @@ const Upbar = () => {
     }
 
     return (
-        <div className="w-full border-b border-b-gray-500 relative">
+        <div className={`fixed top-0 left-0 w-full z-50 bg-white transition-transform duration-300 ease-in-out ${visible ? 'translate-y-0' : '-translate-y-full'}`}>
             <div className="hidden lg:flex justify-between items-center px-6 py-2 text-[13px]">
                 {isSearch ? <div className='w-full flex flex-row items-center justify-between'>
                     <div className='w-[95%] border shadow-md border-gray-500 flex flex-row items-center'>
@@ -301,7 +301,7 @@ const Solutions = () => {
                 </div>}
             </div>
 
-            <div className='w-1/5 flex flex flex-col gap-4 justify-end h-full'>
+            <div className='w-1/5 flex flex-col gap-4 justify-end h-full'>
                 <div className='w-[80%] flex flex-col gap-3 ml-10'>
                     <span className='text-gray-700 flex justify-end'>ClockInCare Marketplace</span>
                     <div className='w-full overflow-hidden rounded-sm flex justify-end'>
