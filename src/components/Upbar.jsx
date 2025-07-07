@@ -82,7 +82,7 @@ const Upbar = () => {
 
             {/* dropdown */}
             <div
-                className={`hidden lg:block absolute left-0 top-full w-full bg-white shadow-md transition-opacity duration-1000 ${activeMenu !== null ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+                className={`hidden lg:block absolute z-10 left-0 top-full w-full bg-white shadow-md transition-opacity duration-1000 ${activeMenu !== null ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
                 onMouseEnter={() => setActiveMenu(activeMenu)}
                 onMouseLeave={() => setActiveMenu(null)}>
                 {activeMenu !== null && (
@@ -1127,7 +1127,7 @@ const MobileUpBar = ({openMenu, setOpenMenu}) => {
     };
 
     return (
-        <div className={`lg:hidden w-full absolute flex flex-col `}>
+        <div className={`lg:hidden w-full absolute z-10 flex flex-col `}>
             <div className='shadow-lg bg-white sticky z-2 left-0 top-0 py-3 px-4 border-b border-gray-200 flex flex-col'>
                 <div className='flex flex-row justify-between'>
                     <Link onClick={() => setOpenMenu(false)} to={'/'} className='text-[20px] font-bold text-graty-700'>ClockInCare</Link>

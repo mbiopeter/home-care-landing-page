@@ -1,9 +1,10 @@
 import React from 'react'
+import BackgroundVideoHero from '../components/BackgroundVideoHero'
 
 const Home = () => {
   return (
-    <div className='h-[100vh] bg-blue-400 flex items-center justify-center'>
-        Home
+    <div>
+        <BackgroundVideoHero />
     </div>
   )
 }
