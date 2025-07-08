@@ -12,7 +12,7 @@ import BlogPreview from '../components/BlogPreview'
 
 const Home = () => {
   return (
-    <div>
+    <div className='w-[100vw] overflow-x-hidden'>
         {/**Hero section */}
         <BackgroundVideoHero />
         {/**Trusted agencies */}

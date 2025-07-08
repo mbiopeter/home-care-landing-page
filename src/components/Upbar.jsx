@@ -96,7 +96,7 @@ const Upbar = ({visible }) => {
             <MobileUpBar openMenu={openMenu} setOpenMenu={setOpenMenu} />
 
             {/* Colored border bottom */}
-            <div className="h-[4px]" style={{ background: 'linear-gradient(to right,rgb(198, 63, 137), #00a6ce)', }}></div>
+            <div className="hidden  lg:block h-[4px]" style={{ background: 'linear-gradient(to right,rgb(198, 63, 137), #00a6ce)', }}></div>
         </div>
     );
 };
@@ -1127,7 +1127,7 @@ const MobileUpBar = ({openMenu, setOpenMenu}) => {
     };
 
     return (
-        <div className={`lg:hidden w-full absolute z-10 flex flex-col `}>
+        <div className={`lg:hidden w-[100vw] absolute z-10 flex flex-col `}>
             <div className='shadow-lg bg-white sticky z-2 left-0 top-0 py-3 px-4 border-b border-gray-200 flex flex-col'>
                 <div className='flex flex-row justify-between'>
                     <Link onClick={() => setOpenMenu(false)} to={'/'} className='text-[20px] font-bold text-graty-700'>ClockInCare</Link>
