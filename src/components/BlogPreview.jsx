@@ -41,7 +41,7 @@ const BlogPreview = () => {
                 </ScrollInView>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {blogPosts.map((post, i) => (
-                        <ScrollInView key={i} direction={post.direction} delay={0.2 * i}>
+                        <ScrollInView key={i} direction={post.direction} delay={0.1 + i * 0.1}>
                             <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition flex flex-col h-full">
                                 <img src={post.image} alt={post.title} className="h-48 w-full object-cover"/>
                                 <div className="p-6">
