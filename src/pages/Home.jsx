@@ -13,25 +13,15 @@ import BlogPreview from '../components/BlogPreview'
 const Home = () => {
   return (
     <div className='w-[100vw] overflow-x-hidden'>
-        {/**Hero section */}
         <BackgroundVideoHero />
-        {/**Trusted agencies */}
-        <TrustedAgencies />
-         {/**Description */}
-        <HomeCareDescription />
-        {/**Customizable Software Solution */}
+      {/*   <TrustedAgencies /> */}
+      {/*   <HomeCareDescription /> */}
         <CustomizableSoftware />
-        {/**Our aproach */}
         <OurApproach />
-        {/**What you get */}
         <WhatYouGet />
-        {/**Hear From Our Customers */}
         <CustomerTestimonials />
-        {/**Schedule a Demo */}
         <ScheduleDemo />
-        {/**Trustees count */}
         <TrusteesCount />
-        {/**Blog */}
         <BlogPreview />
     </div>
   )
