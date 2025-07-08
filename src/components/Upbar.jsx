@@ -1144,7 +1144,7 @@ const MobileUpBar = ({openMenu, setOpenMenu}) => {
                 </div>
             </div>
 
-            <div className={`py-3 bg-white overflow-x-hidden px-4 h-[85vh] flex flex-col ${openMenu ? 'w-full': 'w-0 opacity-0'} trasition-all duration-500`}>
+            <div className={`py-3 bg-white overflow-x-hidden px-4  flex flex-col ${openMenu ? 'w-full h-[85vh]': 'w-0 opacity-0 h-0'} trasition-all duration-500`}>
                 {menuItems.map((item, index) => (
                     <div className='flex flex-col'>
                         <div key={index} className='py-2 border-b flex flex-row items-center justify-between border-gray-200'>
