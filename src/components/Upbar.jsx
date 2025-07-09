@@ -10,7 +10,7 @@ import homecare1 from '../assets/homecare1.jpg';
 import MenuIcon from '@mui/icons-material/Menu';
 
 const menuItems = [
-    { title: 'Why Clockincare' }, { title: 'Solutions' }, { title: 'Products & Services' }, { title: 'Resources' }, { title: 'Company' }
+    { title: 'Why Clockincare',route:'/' }, { title: 'Solutions', route:'/solutions' }, { title: 'Products & Services', route:'/products' }, { title: 'Resources',route:'/resources' }, { title: 'Company',route:'/company' }
 ];
 
 
@@ -73,7 +73,7 @@ const Upbar = ({visible }) => {
                             className="flex h-full py-3 items-center space-x-[2px] cursor-pointer hover:text-blue-700 relative"
                             onMouseEnter={() => setActiveMenu(item.title)}
                             onMouseLeave={() => setActiveMenu(null)}>
-                            <span>{item.title}</span>
+                            <Link to={item.route}>{item.title}</Link>
                             <KeyboardArrowDownIcon sx={{ fontSize: 18 }} />
                         </div>
                     ))}

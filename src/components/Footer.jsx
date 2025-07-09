@@ -104,7 +104,7 @@ const Footer = () => {
                 </ScrollInView>
 
                 {/* Resources */}
-                <ScrollInView direction="bottom" distance={200} delay={0.3}>
+                <ScrollInView direction="bottom" distance={100} delay={0.3}>
                     <div className="text-sm">
                         <h3 className="font-semibold text-[#6BCB77] mb-2">Resources</h3>
                         <ul className="space-y-1">

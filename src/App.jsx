@@ -5,6 +5,10 @@ import ArrowUpwardOutlinedIcon from "@mui/icons-material/ArrowUpwardOutlined";
 
 // Lazy-loaded components
 const Home = lazy(() => import("./pages/Home"));
+const Solutions = lazy(() => import("./pages/Solutions"));
+const Products = lazy(() => import("./pages/Products"));
+const Resources = lazy(() => import("./pages/Resources"));
+const Company = lazy(() => import("./pages/Company"));
 const Upbar = lazy(() => import("./components/Upbar"));
 const Footer = lazy(() => import("./components/Footer"));
 
@@ -62,6 +66,10 @@ function App() {
           <Upbar visible={showUpbar} />
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/solutions" element={<Solutions />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/resources" element={<Resources />} />
+            <Route path="/company" element={<Company />} />
           </Routes>
           <Footer />
           <Scroller />
