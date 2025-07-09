@@ -2,6 +2,7 @@ import React, { useEffect, useState, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { PrimeReactProvider } from "primereact/api";
 import ArrowUpwardOutlinedIcon from "@mui/icons-material/ArrowUpwardOutlined";
+import ScrollToTopHelper from "./components/ScrollToTop";
 
 // Lazy-loaded components
 const Home = lazy(() => import("./pages/Home"));
@@ -63,6 +64,7 @@ function App() {
     <PrimeReactProvider>
       <Router>
         <Suspense fallback={<Spinner />}>
+          <ScrollToTopHelper />
           <Upbar visible={showUpbar} />
           <Routes>
             <Route path="/" element={<Home />} />
