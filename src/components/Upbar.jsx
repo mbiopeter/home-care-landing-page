@@ -1148,7 +1148,7 @@ const MobileUpBar = ({openMenu, setOpenMenu}) => {
                 {menuItems.map((item, index) => (
                     <div className='flex flex-col'>
                         <div key={index} className='py-2 border-b flex flex-row items-center justify-between border-gray-200'>
-                            <span className='text-[16px] text-gray-700 text-nowrap'>{item.title}</span>
+                            <Link to={item.route} onClick={() => setOpenMenu(false)}  className='text-[16px] text-gray-700 text-nowrap'>{item.title}</Link>
                             <div onClick={() => toggleExpand(item.title)} className={`${expanded[item.title] ? 'bg-blue-900 text-white' : 'text-gray-400 bg-gray-100'} w-8 border border-gray-200 flex pb-[2px] items-center justify-center cursor-pointer text-[28px] h-8  rounded-sm`}>
                                 {expanded[item.title] ? '-' : '+'}
                             </div>

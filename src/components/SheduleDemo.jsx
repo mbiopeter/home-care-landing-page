@@ -4,7 +4,7 @@ import demo from '../assets/demo.png';
 
 const ScheduleDemo = () => {
     return (
-        <section className="py-16 bg-[linear-gradient(to_bottom_right,#140536FF,#5519C4FF)] text-white px-6">
+        <section className="py-16 bg-[linear-gradient(to_bottom_right,#140536FF,#5519C4FF)] overflow-hidden text-white px-6">
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center justify-between gap-20">
                 {/* Left: Text Content */}
                 

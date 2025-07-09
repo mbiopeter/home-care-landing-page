@@ -143,7 +143,7 @@ export const OurLeaders = () => {
 };
 
 export const OurCareerPortal = () => (
-    <section className="py-20 px-6">
+    <section className="py-20 px-6 overflow-hidden">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
             <ScrollInView direction="left" delay={0.1}>
                 <article>

@@ -3,7 +3,7 @@ import ScrollInView from './ScrollView';
 
 const CustomizableSoftware = () => {
     return (
-        <section className="py-16 px-6 bg-[linear-gradient(to_bottom_right,#5519C4FF,#140536FF)]">
+        <section className="py-16 px-6 bg-[linear-gradient(to_bottom_right,#5519C4FF,#140536FF)] overflow-hidden">
             <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12">
                 {/* Left: Image */}
                 <ScrollInView direction='left' delay={0.6} >

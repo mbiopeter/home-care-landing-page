@@ -9,7 +9,7 @@ const agencyLogos = [
 
 const TrustedAgencies = () => {
     return (
-        <section className="py-12 text-center">
+        <section className="py-12 text-center overflow-hidden">
             <ScrollInView direction="top" delay={0.1}>
                 <div className="text-center mb-10">
                     <p className="text-sm uppercase tracking-wider text-blue-600 font-semibold mb-2">

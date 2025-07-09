@@ -86,7 +86,7 @@ const CustomerTestimonials = () => {
     const prevVisible = testimonials.slice(prevIndex, prevIndex + visibleCount);
 
     return (
-        <section className="relative bg-gray-50 py-20 px-6">
+        <section className="relative bg-gray-50 overflow-hidden py-20 px-6">
             <div className="max-w-7xl mx-auto">
                 <ScrollInView direction="top" delay={0.1}>
                     <div className="text-center mb-12">

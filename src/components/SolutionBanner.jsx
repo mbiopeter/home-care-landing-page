@@ -4,7 +4,7 @@ import bannerBg from '../assets/solutionBanner.jpg';
 
 const SolutionBanner = () => {
     return (
-        <section className="relative bg-cover bg-center text-white px-3 md:px-auto pt-20 lg:pt-40 pb-24" style={{ backgroundImage: `url(${bannerBg})` }}>
+        <section className="relative bg-cover bg-center overflow-hidden text-white px-3 md:px-auto pt-20 lg:pt-40 pb-24" style={{ backgroundImage: `url(${bannerBg})` }}>
             <div className="absolute inset-0 bg-black/60 z-0" />
             <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12">
                 <div>

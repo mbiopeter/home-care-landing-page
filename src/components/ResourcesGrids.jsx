@@ -41,7 +41,7 @@ const resources = [
 
 const ResourcesGrids = () => {
     return (
-        <section className="bg-white overflow-x-hidden py-20 px-6">
+        <section className="bg-white overflow-x-hidden py-20 px-6 overflow-hidden">
             <div className="max-w-7xl mx-auto">
                 <ScrollInView direction="top" delay={0.1}>
                 <div className="text-center mb-12">

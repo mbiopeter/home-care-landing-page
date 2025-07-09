@@ -5,7 +5,7 @@ import LoopScrollMotion from "./LoopScrollMotion";
 
 const HomeCareDescription = () => {
     return (
-        <section className="bg-white py-10 px-6 md:px-20">
+        <section className="bg-white py-10 px-6 md:px-20 overflow-hidden">
             <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left: Text Content */}
                 <div>
