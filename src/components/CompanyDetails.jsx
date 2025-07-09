@@ -26,10 +26,10 @@ export const OurCompanyBanner = () => (
 
 export const OurMission = () => (
     <section className="py-20 bg-gray-50 px-6">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        <ScrollInView direction="left" delay={0.1}>
-            <img src={missionImg} alt="Our Mission" className="rounded-xl shadow-md" />
-        </ScrollInView>
+        <div className="max-w-7xl mx-auto flex flex-col-reverse md:grid md:grid-cols-2 gap-12 items-center">
+            <ScrollInView direction="left" delay={0.1}>
+                <img src={missionImg} alt="Our Mission" className="rounded-xl shadow-md" />
+            </ScrollInView>
             <ScrollInView direction="right" delay={0.2}>
                 <article>
                     <h2 className="text-3xl font-bold mb-4">Our Mission</h2>
@@ -68,7 +68,7 @@ export const OurHistory = () => (
 
 export const OurEvolution = () => (
     <section className="py-20 bg-gray-100 px-6">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div className="max-w-6xl mx-auto flex flex-col-reverse md:grid md:grid-cols-2 gap-12 items-center">
             <ScrollInView direction="left" delay={0.2}>
                 <img src={evolutionImg} alt="Platform Evolution" className="rounded-xl shadow-lg" />
             </ScrollInView>
