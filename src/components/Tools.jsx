@@ -39,11 +39,11 @@ const appData = {
 
 const Tools = () => {
     return (
-        <section className="py-16 px-6 flex flex-col gap-20 bg-white overflow-hidden">
-            <ToolContainer data={schedulingData} alignment='left' />
-            <ToolContainer data={matchingData} alignment='right' />
-            <ToolContainer data={surveyData} alignment='left' />
-            <ToolContainer data={appData} alignment='right' />
+        <section className="flex flex-col bg-white overflow-hidden">
+            <LeftToolContainer data={schedulingData} alignment='left' bg='bg-blue-600' text='text-white'/>
+            <RightToolContainer data={matchingData} alignment='right' bg='bg-white' text='text-gray-700'/>
+            <LeftToolContainer data={surveyData} alignment='left' bg='bg-green-600' text='text-white'/>
+            <RightToolContainer data={appData} alignment='right' bg='bg-blue-600' text='text-white'/>
         </section>
     )
 }
@@ -51,36 +51,72 @@ const Tools = () => {
 export default Tools
 
 
-const ToolContainer = ({data, alignment}) => {
-    return(
-        <div className={`max-w-6xl mx-auto `}>
-            <div className={`w-full flex flex-col gap-10 ${alignment === 'left' ? 'lg:flex-row': 'lg:flex-row-reverse'} justify-between items-center `}>
-                <div className="text-left w-[100%] lg:w-[50%]">
-                    <ScrollInView direction="top" delay={data.delay + 0.2}>
-                        <h2 className="text-2xl md:text-2xl font-bold mb-2 text-gray-900">
-                            {data.title}
-                        </h2>
-                        <p className="text-gray-700 text-[16px] font-[700] text-lg leading-relaxed mb-4">{data.subtitle}</p>
+const LeftToolContainer = ({ data, alignment, bg, text }) => {
+    return (
+        <div className="w-full border border-gray-300 ">
+            <div className={`grid grid-cols-1 lg:grid-cols-2`}>
+                {/* Text Column */}
+                <div className={`border-b lg:border-b-0 lg:border-r border-gray-300 p-6  ${bg}`}>
+                    <ScrollInView  direction="left" delay={data.delay + 0.2}>
+                        <h2 className={`text-2xl font-bold ${text} mb-2`}>{data.title}</h2>
+                        <p className={`text-lg font-semibold mb-4 ${text}`}>{data.subtitle}</p>
                     </ScrollInView>
                     <ScrollInView direction={alignment} delay={data.delay + 0.2}>
-                        <p className="text-gray-700 text-[16px] text-lg leading-relaxed mb-4">{data.desc}</p>
+                        <p className={`text-base mb-4 ${text}`}>{data.desc}</p>
                     </ScrollInView>
                     <ScrollInView direction="bottom" delay={data.delay + 0.2}>
-                        <a href="#" className="text-blue-600 font-medium hover:underline  mt-auto">
+                        <a href="#" className=" text-yellow-300  font-medium hover:underline">
                             Learn More →
                         </a>
                     </ScrollInView>
                 </div>
 
-                <ScrollInView direction={alignment === 'left' ? 'right':'left'} delay={data.delay + 0.2}>
-                    <div className="flex w-full lg:w-[100%] justify-center">
+                {/* Image Column */}
+                <div className="bg-gray-50 flex justify-center items-center border-t lg:border-t-0">
+                    <ScrollInView direction={alignment === 'left' ? 'right' : 'left'} delay={data.delay + 0.2}>
                         <img 
                             src={data.img} 
                             alt="Solutions overview" 
-                            className="h-70 rounded-xl shadow-lg object-cover"/>
-                    </div>
-                </ScrollInView>
-            </div>  
+                            className="min-h-full object-contain"
+                        />
+                    </ScrollInView>
+                </div>
+            </div>
         </div>
-    )
-}
+    );
+};
+
+const RightToolContainer = ({ data, alignment,bg, text }) => {
+    return (
+        <div className="w-full border border-gray-300 ">
+            <div className={`grid grid-cols-1 lg:grid-cols-2 order-2 lg:order-1`}>
+
+                {/* Image Column */}
+                <div className="bg-gray-50 flex justify-center items-center border-t lg:border-t-0">
+                    <ScrollInView direction={alignment === 'left' ? 'right' : 'left'} delay={data.delay + 0.2}>
+                        <img 
+                            src={data.img} 
+                            alt="Solutions overview" 
+                            className="min-h-full object-contain"
+                        />
+                    </ScrollInView>
+                </div>
+                {/* Text Column */}
+                <div className={`border-b lg:border-b-0 lg:border-r border-gray-300 p-6 ${bg}`}>
+                    <ScrollInView direction="right" delay={data.delay + 0.2}>
+                        <h2 className={`text-2xl font-bold mb-2 ${text}`}>{data.title}</h2>
+                        <p className={` text-lg font-semibold mb-4 ${text}`}>{data.subtitle}</p>
+                    </ScrollInView>
+                    <ScrollInView direction={alignment} delay={data.delay + 0.2}>
+                        <p className={`${text} text-base mb-4`}>{data.desc}</p>
+                    </ScrollInView>
+                    <ScrollInView direction="bottom" delay={data.delay + 0.2}>
+                        <a href="#" className={` text-yellow-300  font-medium hover:underline`}>
+                            Learn More →
+                        </a>
+                    </ScrollInView>
+                </div>
+            </div>
+        </div>
+    );
+};
