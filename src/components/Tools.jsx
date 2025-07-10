@@ -89,7 +89,7 @@ const LeftToolContainer = ({ data, alignment, bg, text }) => {
 const RightToolContainer = ({ data, alignment,bg, text }) => {
     return (
         <div className="w-full border border-gray-300 ">
-            <div className={`grid grid-cols-1 lg:grid-cols-2 order-2 lg:order-1`}>
+            <div className={`flex flex-col-reverse lg:grid grid-cols-1 lg:grid-cols-2`}>
 
                 {/* Image Column */}
                 <div className="bg-gray-50 flex justify-center items-center border-t lg:border-t-0">
@@ -97,8 +97,7 @@ const RightToolContainer = ({ data, alignment,bg, text }) => {
                         <img 
                             src={data.img} 
                             alt="Solutions overview" 
-                            className="min-h-full object-contain"
-                        />
+                            className="min-h-full object-contain"/>
                     </ScrollInView>
                 </div>
                 {/* Text Column */}
