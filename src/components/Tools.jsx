@@ -7,14 +7,12 @@ import survey from '../assets/caregiverSurvey.jpg';
 import ScrollInView from './ScrollView';
 
 const schedulingData = {
-    title:'Caregiver Scheduling',
     subtitle:'Efficient and Accurate Scheduling',
     desc:'Scheduling is at the heart of your agency’s growth and success. ClickInCare’s caregiver scheduling software uses intuitive and intelligent algorithms to make scheduling quicker and with fewer errors. Drag and drop functionality makes schedule changes effortless and caregivers love how easy our mobile app makes clock in/out and visit documentation.',
     img:sheduling,
     delay:1.0,
 }
 const matchingData = {
-    title:'Caregiver Matching',
     subtitle:'Fostering Caregiver and Client Relationships',
     desc:'Intelligent algorithms identify the best caregiver for the shift based on skills, availability, overtime, schedule history, and even preferences such as pet allergies.',
     img:matching,
@@ -22,7 +20,6 @@ const matchingData = {
 }
 
 const surveyData = {
-    title:'Caregiver Satisfaction Survey',
     subtitle:'Increased Caregiver Job Satisfaction',
     desc:'Aid in your retention efforts by delivering specific and custom questions to your caregivers via push notifications in the ClickInCare Mobile App, giving you a real-time look into your staff’s job satisfaction.',
     img:survey,
@@ -30,7 +27,6 @@ const surveyData = {
 }
 
 const appData = {
-    title:'Caregiver Mobile App',
     subtitle:'A More Efficient and Compliant Care Process',
     desc:'When using the ClickInCare mobile app, caregivers are equipped with all the necessary information needed to perform a smooth client visit, including visit location & GPS, important client notes, ADLs, care plans, and more, while remaining compliant with state EVV regulations.',
     img:app,
@@ -56,18 +52,17 @@ const LeftToolContainer = ({ data, alignment, bg, text }) => {
         <div className="w-full border border-gray-300 ">
             <div className={`grid grid-cols-1 lg:grid-cols-2`}>
                 {/* Text Column */}
-                <div className={`border-b lg:border-b-0 lg:border-r border-gray-300 p-6  ${bg}`}>
+                <div className={`border-b flex flex-col gap-5  lg:border-b-0 lg:border-r border-gray-300 p-6  ${bg}`}>
                     <ScrollInView  direction="left" delay={data.delay + 0.2}>
-                        <h2 className={`text-2xl font-bold ${text} mb-2`}>{data.title}</h2>
-                        <p className={`text-lg font-semibold mb-4 ${text}`}>{data.subtitle}</p>
+                        <span className={`text-2xl lg:text-4xl font-normal ${text} mb-6`}>{data.subtitle}</span>
                     </ScrollInView>
                     <ScrollInView direction={alignment} delay={data.delay + 0.2}>
-                        <p className={`text-base mb-4 ${text}`}>{data.desc}</p>
+                        <p className={`text-base mb-6 ${text}`}>{data.desc}</p>
                     </ScrollInView>
                     <ScrollInView direction="bottom" delay={data.delay + 0.2}>
-                        <a href="#" className=" text-yellow-300  font-medium hover:underline">
-                            Learn More →
-                        </a>
+                        <button className={`mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 ${bg === 'bg-green-600'? 'bg-blue-600':'bg-green-600'} text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition `}>
+                            Learn More
+                        </button>
                     </ScrollInView>
                 </div>
 
@@ -101,18 +96,17 @@ const RightToolContainer = ({ data, alignment,bg, text }) => {
                     </ScrollInView>
                 </div>
                 {/* Text Column */}
-                <div className={`border-b lg:border-b-0 lg:border-r border-gray-300 p-6 ${bg}`}>
+                <div className={`border-b flex flex-col gap-5 lg:border-b-0 lg:border-r border-gray-300 p-6 ${bg}`}>
                     <ScrollInView direction="right" delay={data.delay + 0.2}>
-                        <h2 className={`text-2xl font-bold mb-2 ${text}`}>{data.title}</h2>
-                        <p className={` text-lg font-semibold mb-4 ${text}`}>{data.subtitle}</p>
+                        <span className={`text-2xl lg:text-4xl font-normal ${text} mb-6`}>{data.subtitle}</span>
                     </ScrollInView>
                     <ScrollInView direction={alignment} delay={data.delay + 0.2}>
-                        <p className={`${text} text-base mb-4`}>{data.desc}</p>
+                        <p className={`${text} text-base mb-6`}>{data.desc}</p>
                     </ScrollInView>
                     <ScrollInView direction="bottom" delay={data.delay + 0.2}>
-                        <a href="#" className={` text-yellow-300  font-medium hover:underline`}>
-                            Learn More →
-                        </a>
+                        <button className="mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 bg-green-600 text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition ">
+                            LearnMore
+                        </button>
                     </ScrollInView>
                 </div>
             </div>
