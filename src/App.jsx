@@ -11,7 +11,7 @@ const RoleSolutions = lazy(() => import("./pages/RoleSolutions"));
 const Products = lazy(() => import("./pages/Products"));
 const Resources = lazy(() => import("./pages/Resources"));
 const Company = lazy(() => import("./pages/Company"));
-const Pricing = lazy(() => import("./pages/pricing"));
+const Pricing = lazy(() => import("./pages/Pricing"));
 const Upbar = lazy(() => import("./components/Upbar"));
 const Footer = lazy(() => import("./components/Footer"));
 
