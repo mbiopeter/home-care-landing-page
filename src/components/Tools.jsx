@@ -61,7 +61,7 @@ const LeftToolContainer = ({ data, alignment, bg, text }) => {
                     </ScrollInView>
                     <ScrollInView direction="bottom" delay={data.delay + 0.2}>
                         <button className={`mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 ${bg === 'bg-green-600'? 'bg-blue-600':'bg-green-600'} text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition `}>
-                            Learn More
+                            Ready To Learn More ?
                         </button>
                     </ScrollInView>
                 </div>
@@ -72,8 +72,7 @@ const LeftToolContainer = ({ data, alignment, bg, text }) => {
                         <img 
                             src={data.img} 
                             alt="Solutions overview" 
-                            className="min-h-full object-contain"
-                        />
+                            className="min-h-full object-contain"/>
                     </ScrollInView>
                 </div>
             </div>
@@ -105,7 +104,7 @@ const RightToolContainer = ({ data, alignment,bg, text }) => {
                     </ScrollInView>
                     <ScrollInView direction="bottom" delay={data.delay + 0.2}>
                         <button className="mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 bg-green-600 text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition ">
-                            LearnMore
+                            Ready To Learn More ?
                         </button>
                     </ScrollInView>
                 </div>
