@@ -6,10 +6,12 @@ import ScrollToTopHelper from "./components/ScrollToTop";
 
 // Lazy-loaded components
 const Home = lazy(() => import("./pages/Home"));
-const Solutions = lazy(() => import("./pages/Solutions"));
+const AgencySolutions = lazy(() => import("./pages/AgencySolutions"));
+const RoleSolutions = lazy(() => import("./pages/RoleSolutions"));
 const Products = lazy(() => import("./pages/Products"));
 const Resources = lazy(() => import("./pages/Resources"));
 const Company = lazy(() => import("./pages/Company"));
+const Pricing = lazy(() => import("./pages/pricing"));
 const Upbar = lazy(() => import("./components/Upbar"));
 const Footer = lazy(() => import("./components/Footer"));
 
@@ -68,10 +70,12 @@ function App() {
           <Upbar visible={showUpbar} />
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/solutions" element={<Solutions />} />
+            <Route path="/solutions/agency" element={<AgencySolutions />} />
+            <Route path="/solutions/role" element={<RoleSolutions />} />
             <Route path="/products" element={<Products />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/company" element={<Company />} />
+            <Route path="/pricing" element={<Pricing />} />
           </Routes>
           <Footer />
           <Scroller />

@@ -299,7 +299,7 @@ const ProductFilterGrid = () => {
 
     return (
         <section className="py-20 overflow-x-hidden  bg-gray-50">
-            <div className="max-w-7xl px-3 md:px-auto mx-auto ">
+            <div className="max-w-6xl px-3 md:px-auto mx-auto ">
 
                 <ScrollInView direction="top" delay={0.1}>
                     <div className="text-center mb-10">

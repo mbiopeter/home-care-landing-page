@@ -30,8 +30,8 @@ const features = [
 
 const WhatYouGet = () => {
     return (
-        <section className="py-10 px-6 overflow-hidden bg-gray-50">
-            <div className="max-w-7xl mx-auto text-center">
+        <section className="py-10 px-6  bg-gray-50">
+            <div className="max-w-6xl mx-auto text-center">
                 <ScrollInView direction="top" delay={0.1}>
                     <div className="text-center mb-12">
                         <p className="text-sm uppercase tracking-wider text-blue-600 font-semibold mb-2">

@@ -10,7 +10,7 @@ import homecare1 from '../assets/homecare1.jpg';
 import MenuIcon from '@mui/icons-material/Menu';
 
 const menuItems = [
-    { title: 'Why Clockincare',route:'/' }, { title: 'Solutions', route:'/solutions' }, { title: 'Products & Services', route:'/products' }, { title: 'Resources',route:'/resources' }, { title: 'Company',route:'/company' }
+    { title: 'Why Clockincare',route:'/' }, { title: 'Solutions', route:'/solutions/agency' }, { title: 'Products & Services', route:'/products' }, { title: 'Resources',route:'/resources' }, { title: 'Company',route:'/company'},{title:'Pricing',route:'/pricing'}
 ];
 
 
@@ -74,7 +74,7 @@ const Upbar = ({visible }) => {
                             onMouseEnter={() => setActiveMenu(item.title)}
                             onMouseLeave={() => setActiveMenu(null)}>
                             <Link to={item.route}>{item.title}</Link>
-                            <KeyboardArrowDownIcon sx={{ fontSize: 18 }} />
+                            {item.title !== 'Pricing' &&<KeyboardArrowDownIcon sx={{ fontSize: 18 }} />}
                         </div>
                     ))}
                 </div>
@@ -150,120 +150,47 @@ const WhyClockInCare = () => {
 const Solutions = () => {
     const solutions = [
         {
-            title: "Skilled Nursing",
+            title: "By Agency Size",
             desc: [
-                { desc: "Integrate clinical, financial, and operational data seamlessly.", route: "/skilled-nursing/data-integration" },
-                { desc: "Reduce hospital readmissions through predictive analytics.", route: "/skilled-nursing/readmissions" },
-                { desc: "Streamline documentation and reporting for staff efficiency.", route: "/skilled-nursing/documentation" },
-                { desc: "Enhance resident safety with proactive care alerts.", route: "/skilled-nursing/safety" },
-                { desc: "Support compliance with evolving healthcare regulations.", route: "/skilled-nursing/compliance" },
-                { desc: "Facilitate better communication across multidisciplinary teams.", route: "/skilled-nursing/communication" },
-                { desc: "Drive measurable improvements in quality care metrics.", route: "/skilled-nursing/quality" }
+                { desc: "Enterprise Agencies (1,000+ Clients)", route: "#" },
+                { desc: "Medium to Large Agencies (30-1,000 Clients)", route: "#" },
+                { desc: "Small Agencies (Up to 30 Clients)", route: "#" },
+
             ],
-            route: "/skilled-nursing"
+            route: "/solutions/agency"
         },
         {
-            title: "Senior Living",
+            title: "By Role",
             desc: [
-                { desc: "Create a safer, more engaging environment for residents.", route: "/senior-living/safety" },
-                { desc: "Improve coordination among caregivers and departments.", route: "/senior-living/coordination" },
-                { desc: "Empower staff with mobile tools and real-time insights.", route: "/senior-living/mobile-tools" },
-                { desc: "Strengthen family trust through transparent communication.", route: "/senior-living/family-communication" },
-                { desc: "Streamline move-in processes and resident assessments.", route: "/senior-living/move-in" },
-                { desc: "Maintain high occupancy rates with data-driven marketing.", route: "/senior-living/occupancy" },
-                { desc: "Support personalized care plans that adapt to residents’ needs.", route: "/senior-living/care-plans" }
+                { desc: "Executives", route: "#" },
+                { desc: "Sales + Marketing", route: "#" },
+                { desc: "Schedulers", route: "#" },
+                { desc: "Billing", route: "#" },
+                { desc: "Caregivers", route: "#" },
+                { desc: "Clients + Families", route: "#" },
             ],
-            route: "/senior-living"
+            route: "/solutions/role"
         },
         {
-            title: "Providers",
+            title: "By Payer Source",
             desc: [
-                { desc: "Consolidate patient histories from multiple sources into one view.", route: "/providers/patient-history" },
-                { desc: "Equip clinicians with real-time data at the point of care.", route: "/providers/real-time-data" },
-                { desc: "Reduce administrative burden through automated workflows.", route: "/providers/automation" },
-                { desc: "Enhance coordination across inpatient and outpatient services.", route: "/providers/care-coordination" },
-                { desc: "Drive informed decision-making with predictive analytics.", route: "/providers/analytics" },
-                { desc: "Strengthen patient engagement with digital communication tools.", route: "/providers/patient-engagement" },
-                { desc: "Enable faster billing and claims processing for better revenue cycles.", route: "/providers/revenue-cycle" }
+                { desc: "Medicaid", route: "#" },
+                { desc: "LTCi", route: "#" },
+                { desc: "Veteran Affairs", route: "#" },
+                { desc: "Private Pay", route: "#" },
             ],
-            route: "/providers"
+            route: "/solutions/role"
         },
-        {
-            title: "Health Plans",
-            route: "/health-plans"
-        },
-        {
-            title: "Hospital Associations",
-            route: "/hospital-associations"
-        },
-        {
-            title: "Health Information Exchange (HIE)",
-            route: "/health-information-exchange"
-        },
-        {
-            title: "Federal Government",
-            route: "/federal-government"
-        },
-        {
-            title: "State Government",
-            route: "/state-government"
-        },
-        {
-            title: "Life Sciences",
-            route: "/life-sciences"
-        },
-        {
-            title: "CCRC",
-            route: "/ccrc"
-        },
-        {
-            title: "Pharmacy",
-            route: "/pharmacy"
-        },
-        {
-            title: "Group Home",
-            route: "/group-home"
-        },
-        {
-            title: "Practice Groups",
-            desc: [
-                { desc: "Standardize clinical workflows across multiple specialties.", route: "/practice-groups/workflows" },
-                { desc: "Manage scheduling and appointments with advanced tools.", route: "/practice-groups/scheduling" },
-                { desc: "Support value-based care with integrated quality tracking.", route: "/practice-groups/value-care" },
-                { desc: "Facilitate secure sharing of patient data and test results.", route: "/practice-groups/data-sharing" },
-                { desc: "Reduce costs through centralized billing and coding systems.", route: "/practice-groups/billing" },
-                { desc: "Strengthen patient relationships via tailored communications.", route: "/practice-groups/patient-relations" },
-                { desc: "Improve outcomes with performance dashboards and KPIs.", route: "/practice-groups/performance" }
-            ],
-            route: "/practice-groups"
-        },
-        {
-            title: "Marketplace & Partnership",
-            desc: [
-                { desc: "Access a curated network of top healthcare technology vendors.", route: "/marketplace-partnership/vendors" },
-                { desc: "Easily integrate third-party applications into existing systems.", route: "/marketplace-partnership/integration" },
-                { desc: "Foster innovation through collaborative development initiatives.", route: "/marketplace-partnership/innovation" },
-                { desc: "Expand service offerings with specialized marketplace solutions.", route: "/marketplace-partnership/solutions" },
-                { desc: "Create tailored experiences for patients and care teams.", route: "/marketplace-partnership/experiences" },
-                { desc: "Leverage shared data for research and continuous improvement.", route: "/marketplace-partnership/research" },
-                { desc: "Build a flexible tech ecosystem that grows with your organization.", route: "/marketplace-partnership/ecosystem" }
-            ],
-            route: "/marketplace-partnership"
-        }
     ];
 
     const [activeSolution, setActiveSolution] = useState({
-        title: "Skilled Nursing",
+        title: "By Agency Size",
         desc: [
-            { desc: "Integrate clinical, financial, and operational data seamlessly.", route: "/skilled-nursing/data-integration" },
-            { desc: "Reduce hospital readmissions through predictive analytics.", route: "/skilled-nursing/readmissions" },
-            { desc: "Streamline documentation and reporting for staff efficiency.", route: "/skilled-nursing/documentation" },
-            { desc: "Enhance resident safety with proactive care alerts.", route: "/skilled-nursing/safety" },
-            { desc: "Support compliance with evolving healthcare regulations.", route: "/skilled-nursing/compliance" },
-            { desc: "Facilitate better communication across multidisciplinary teams.", route: "/skilled-nursing/communication" },
-            { desc: "Drive measurable improvements in quality care metrics.", route: "/skilled-nursing/quality" }
+            { desc: "Enterprise Agencies (1,000+ Clients)", route: "#" },
+            { desc: "Medium to Large Agencies (30-1,000 Clients)", route: "#" },
+            { desc: "Small Agencies (Up to 30 Clients)", route: "#" },
         ],
-        route: "/skilled-nursing"
+        route: "/solutions/agency"
     })
 
     return (
@@ -631,62 +558,28 @@ const Company = () => {
         {
             title: "About Us",
             desc: [
-                { desc: "Who We Are", route: "/company/about/who-we-are" },
-                { desc: "Our Mission & Values", route: "/company/about/mission-values" },
-                { desc: "Leadership Team", route: "/company/about/leadership" },
-                { desc: "History & Milestones", route: "/company/about/history" },
-                { desc: "Social Impact", route: "/company/about/social-impact" }
+                { desc: "Our Mission", route: "#" },
+                { desc: "Our History", route: "#" },
+                { desc: "Our Evolution", route: "#" },
+                { desc: "Our Future", route: "#" },
+                { desc: "Our Leaders", route: "#" },
+                { desc: "Career Portal", route: "#" },
             ],
-            route: "/company/about"
-        },
-        {
-            title: "Life at PointClickCare",
-            route: "/company/life-at-pcc"
-        },
-        {
-            title: "Careers Portal",
-            route: "/company/careers"
-        },
-        {
-            title: "Contact Us",
-            route: "/company/contact"
-        },
-        {
-            title: "Newsroom",
-            route: "/company/newsroom"
-        },
-        {
-            title: "Partner Exchange",
-            route: "/company/partners"
-        },
-        {
-            title: "Academic Alliance",
-            route: "/company/academic-alliance"
-        },
-        {
-            title: "Certifications",
-            route: "/company/certifications"
-        },
-        {
-            title: "Costs",
-            route: "/company/costs"
-        },
-        {
-            title: "PointClickCare Shop",
-            route: "/company/shop"
+            route: "/company"
         }
     ];
 
     const [activeCompanySection, setActiveCompanySection] = useState({
         title: "About Us",
         desc: [
-            { desc: "Who We Are", route: "/company/about/who-we-are" },
-            { desc: "Our Mission & Values", route: "/company/about/mission-values" },
-            { desc: "Leadership Team", route: "/company/about/leadership" },
-            { desc: "History & Milestones", route: "/company/about/history" },
-            { desc: "Social Impact", route: "/company/about/social-impact" }
+            { desc: "Our Mission", route: "#" },
+            { desc: "Our History", route: "#" },
+            { desc: "Our Evolution", route: "#" },
+            { desc: "Our Future", route: "#" },
+            { desc: "Our Leaders", route: "#" },
+            { desc: "Career Portal", route: "#" },
         ],
-        route: "/company/about"
+        route: "/company"
     });
 
     return (
@@ -772,106 +665,37 @@ const upbarData = {
     ],
     'Solutions': [
         {
-            title: "Skilled Nursing",
+            title: "By Agency Size",
             desc: [
-                { desc: "Integrate clinical, financial, and operational data seamlessly.", route: "/skilled-nursing/data-integration" },
-                { desc: "Reduce hospital readmissions through predictive analytics.", route: "/skilled-nursing/readmissions" },
-                { desc: "Streamline documentation and reporting for staff efficiency.", route: "/skilled-nursing/documentation" },
-                { desc: "Enhance resident safety with proactive care alerts.", route: "/skilled-nursing/safety" },
-                { desc: "Support compliance with evolving healthcare regulations.", route: "/skilled-nursing/compliance" },
-                { desc: "Facilitate better communication across multidisciplinary teams.", route: "/skilled-nursing/communication" },
-                { desc: "Drive measurable improvements in quality care metrics.", route: "/skilled-nursing/quality" }
+                { desc: "Enterprise Agencies (1,000+ Clients)", route: "#" },
+                { desc: "Medium to Large Agencies (30-1,000 Clients)", route: "#" },
+                { desc: "Small Agencies (Up to 30 Clients)", route: "#" },
+
             ],
-            route: "/skilled-nursing"
+            route: "/solutions/agency"
         },
         {
-            title: "Senior Living",
+            title: "By Role",
             desc: [
-                { desc: "Create a safer, more engaging environment for residents.", route: "/senior-living/safety" },
-                { desc: "Improve coordination among caregivers and departments.", route: "/senior-living/coordination" },
-                { desc: "Empower staff with mobile tools and real-time insights.", route: "/senior-living/mobile-tools" },
-                { desc: "Strengthen family trust through transparent communication.", route: "/senior-living/family-communication" },
-                { desc: "Streamline move-in processes and resident assessments.", route: "/senior-living/move-in" },
-                { desc: "Maintain high occupancy rates with data-driven marketing.", route: "/senior-living/occupancy" },
-                { desc: "Support personalized care plans that adapt to residents’ needs.", route: "/senior-living/care-plans" }
+                { desc: "Executives", route: "#" },
+                { desc: "Sales + Marketing", route: "#" },
+                { desc: "Schedulers", route: "#" },
+                { desc: "Billing", route: "#" },
+                { desc: "Caregivers", route: "#" },
+                { desc: "Clients + Families", route: "#" },
             ],
-            route: "/senior-living"
+            route: "/solutions/role"
         },
         {
-            title: "Providers",
+            title: "By Payer Source",
             desc: [
-                { desc: "Consolidate patient histories from multiple sources into one view.", route: "/providers/patient-history" },
-                { desc: "Equip clinicians with real-time data at the point of care.", route: "/providers/real-time-data" },
-                { desc: "Reduce administrative burden through automated workflows.", route: "/providers/automation" },
-                { desc: "Enhance coordination across inpatient and outpatient services.", route: "/providers/care-coordination" },
-                { desc: "Drive informed decision-making with predictive analytics.", route: "/providers/analytics" },
-                { desc: "Strengthen patient engagement with digital communication tools.", route: "/providers/patient-engagement" },
-                { desc: "Enable faster billing and claims processing for better revenue cycles.", route: "/providers/revenue-cycle" }
+                { desc: "Medicaid", route: "#" },
+                { desc: "LTCi", route: "#" },
+                { desc: "Veteran Affairs", route: "#" },
+                { desc: "Private Pay", route: "#" },
             ],
-            route: "/providers"
+            route: "/solutions/role"
         },
-        {
-            title: "Health Plans",
-            route: "/health-plans"
-        },
-        {
-            title: "Hospital Associations",
-            route: "/hospital-associations"
-        },
-        {
-            title: "Health Information Exchange (HIE)",
-            route: "/health-information-exchange"
-        },
-        {
-            title: "Federal Government",
-            route: "/federal-government"
-        },
-        {
-            title: "State Government",
-            route: "/state-government"
-        },
-        {
-            title: "Life Sciences",
-            route: "/life-sciences"
-        },
-        {
-            title: "CCRC",
-            route: "/ccrc"
-        },
-        {
-            title: "Pharmacy",
-            route: "/pharmacy"
-        },
-        {
-            title: "Group Home",
-            route: "/group-home"
-        },
-        {
-            title: "Practice Groups",
-            desc: [
-                { desc: "Standardize clinical workflows across multiple specialties.", route: "/practice-groups/workflows" },
-                { desc: "Manage scheduling and appointments with advanced tools.", route: "/practice-groups/scheduling" },
-                { desc: "Support value-based care with integrated quality tracking.", route: "/practice-groups/value-care" },
-                { desc: "Facilitate secure sharing of patient data and test results.", route: "/practice-groups/data-sharing" },
-                { desc: "Reduce costs through centralized billing and coding systems.", route: "/practice-groups/billing" },
-                { desc: "Strengthen patient relationships via tailored communications.", route: "/practice-groups/patient-relations" },
-                { desc: "Improve outcomes with performance dashboards and KPIs.", route: "/practice-groups/performance" }
-            ],
-            route: "/practice-groups"
-        },
-        {
-            title: "Marketplace & Partnership",
-            desc: [
-                { desc: "Access a curated network of top healthcare technology vendors.", route: "/marketplace-partnership/vendors" },
-                { desc: "Easily integrate third-party applications into existing systems.", route: "/marketplace-partnership/integration" },
-                { desc: "Foster innovation through collaborative development initiatives.", route: "/marketplace-partnership/innovation" },
-                { desc: "Expand service offerings with specialized marketplace solutions.", route: "/marketplace-partnership/solutions" },
-                { desc: "Create tailored experiences for patients and care teams.", route: "/marketplace-partnership/experiences" },
-                { desc: "Leverage shared data for research and continuous improvement.", route: "/marketplace-partnership/research" },
-                { desc: "Build a flexible tech ecosystem that grows with your organization.", route: "/marketplace-partnership/ecosystem" }
-            ],
-            route: "/marketplace-partnership"
-        }
     ],
     'Products & Services': [
         {
@@ -1041,49 +865,14 @@ const upbarData = {
         {
             title: "About Us",
             desc: [
-                { desc: "Who We Are", route: "/company/about/who-we-are" },
-                { desc: "Our Mission & Values", route: "/company/about/mission-values" },
-                { desc: "Leadership Team", route: "/company/about/leadership" },
-                { desc: "History & Milestones", route: "/company/about/history" },
-                { desc: "Social Impact", route: "/company/about/social-impact" }
+                { desc: "Our Mission", route: "#" },
+                { desc: "Our History", route: "#" },
+                { desc: "Our Evolution", route: "#" },
+                { desc: "Our Future", route: "#" },
+                { desc: "Our Leaders", route: "#" },
+                { desc: "Career Portal", route: "#" },
             ],
-            route: "/company/about"
-        },
-        {
-            title: "Life at PointClickCare",
-            route: "/company/life-at-pcc"
-        },
-        {
-            title: "Careers Portal",
-            route: "/company/careers"
-        },
-        {
-            title: "Contact Us",
-            route: "/company/contact"
-        },
-        {
-            title: "Newsroom",
-            route: "/company/newsroom"
-        },
-        {
-            title: "Partner Exchange",
-            route: "/company/partners"
-        },
-        {
-            title: "Academic Alliance",
-            route: "/company/academic-alliance"
-        },
-        {
-            title: "Certifications",
-            route: "/company/certifications"
-        },
-        {
-            title: "Costs",
-            route: "/company/costs"
-        },
-        {
-            title: "PointClickCare Shop",
-            route: "/company/shop"
+            route: "/company"
         }
     ]
 };

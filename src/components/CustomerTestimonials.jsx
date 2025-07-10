@@ -87,7 +87,7 @@ const CustomerTestimonials = () => {
 
     return (
         <section className="relative bg-gray-50 overflow-hidden py-20 px-6">
-            <div className="max-w-7xl mx-auto">
+            <div className="max-w-6xl mx-auto">
                 <ScrollInView direction="top" delay={0.1}>
                     <div className="text-center mb-12">
                             <p className="text-sm uppercase tracking-wider text-blue-600 font-semibold mb-2">

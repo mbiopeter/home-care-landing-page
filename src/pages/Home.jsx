@@ -9,6 +9,8 @@ import CustomerTestimonials from '../components/CustomerTestimonials'
 import ScheduleDemo from '../components/SheduleDemo'
 import TrusteesCount from '../components/TrusteesCount'
 import BlogPreview from '../components/BlogPreview'
+import Tools from '../components/Tools'
+import Header from '../components/Header'
 
 const Home = () => {
   return (
@@ -17,6 +19,10 @@ const Home = () => {
       {/*   <TrustedAgencies /> */}
       {/*   <HomeCareDescription /> */}
         <CustomizableSoftware />
+        <Header 
+          title='The Tools You Need to Increase Caregiver Retention' 
+          desc='Discover Some of Our Top-Performing Features to Help Boost Caregiver Retention'/>
+        <Tools />
         <OurApproach />
         <WhatYouGet />
         <CustomerTestimonials />

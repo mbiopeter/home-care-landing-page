@@ -1,15 +1,17 @@
 import React from 'react'
 import SolutionBanner from '../components/SolutionBanner'
 import SolutionFilterGrid from '../components/SolutionFilterGrid'
+import ScheduleDemo from '../components/SheduleDemo'
 
 
-const Solutions = () => {
+const AgencySolutions = () => {
     return (
         <div >
             <SolutionBanner />
             <SolutionFilterGrid />
+            <ScheduleDemo />
         </div>
     )
 }
 
-export default Solutions
+export default AgencySolutions

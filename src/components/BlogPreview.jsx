@@ -28,7 +28,7 @@ const blogPosts = [
 const BlogPreview = () => {
     return (
         <section className="bg-gray-100 py-16 px-6 overflow-hidden">
-            <div className="max-w-7xl mx-auto">
+            <div className="max-w-6xl mx-auto">
                 <ScrollInView direction="bottom" delay={0.1}>
                     <div className="text-center mb-10">
                         <p className="text-sm uppercase tracking-wider text-blue-600 font-semibold mb-2">
