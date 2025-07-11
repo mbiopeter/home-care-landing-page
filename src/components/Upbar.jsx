@@ -42,9 +42,9 @@ const Upbar = ({visible }) => {
                 </div>
                     : <>
                         <div className="flex space-x-3 items-center">
-                            <button className="bg-gray-700 hover:bg-blue-900 cursor-pointer text-white px-4 py-2 text-[14px]">
+                            <Link to='/demo' className="bg-gray-700 hover:bg-blue-900 cursor-pointer text-white px-4 py-2 text-[14px]">
                                 REQUEST A DEMO
-                            </button>
+                            </Link>
                             <span className="text-gray-700 text-[16px] cursor-pointer hover:underline">SUMMIT</span>
                         </div>
                         <div className="flex text-[16px] font-[300] space-x-6 items-center text-gray-700">
@@ -63,9 +63,9 @@ const Upbar = ({visible }) => {
 
             {/* Main nav */}
             <div className="hidden sticky top-0 left-0 lg:flex justify-between items-center px-6 h-15 border-t border-gray-400 text-sm  z-10">
-                <div className="text-2xl font-bold text-gray-800">
+                <Link to='/' className="text-2xl font-bold text-gray-800">
                     Clockincare<span className="text-blue-600">®</span>
-                </div>
+                </Link>
                 <div className="flex text-[16px] h-full space-x-6  text-gray-700">
                     {menuItems.map((item, index) => (
                         <div
@@ -179,7 +179,7 @@ const Solutions = () => {
                 { desc: "Veteran Affairs", route: "#" },
                 { desc: "Private Pay", route: "#" },
             ],
-            route: "/solutions/role"
+            route: "/solutions/payer"
         },
     ];
 
@@ -694,7 +694,7 @@ const upbarData = {
                 { desc: "Veteran Affairs", route: "#" },
                 { desc: "Private Pay", route: "#" },
             ],
-            route: "/solutions/role"
+            route: "/solutions/payer"
         },
     ],
     'Products & Services': [

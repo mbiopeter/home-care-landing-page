@@ -1,6 +1,7 @@
 import { CalendarMonth } from '@mui/icons-material';
 import ScrollInView from './ScrollView';
 import demo from '../assets/demo.png';
+import { Link } from 'react-router-dom';
 
 const ScheduleDemo = () => {
     return (
@@ -22,9 +23,9 @@ const ScheduleDemo = () => {
                             </p>
                         </ScrollInView>
                         <ScrollInView direction="bottom" delay={0.6}>
-                            <button className="px-6 cursor-pointer py-3 bg-white text-blue-800 font-semibold rounded hover:bg-gray-200 transition">
+                            <Link to='/demo' className="px-6 cursor-pointer py-3 bg-white text-blue-800 font-semibold rounded hover:bg-gray-200 transition">
                                 Book Your Demo
-                            </button>
+                            </Link>
                         </ScrollInView>
                     </div>
                 

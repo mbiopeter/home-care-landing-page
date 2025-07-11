@@ -1,5 +1,6 @@
 
-import React from 'react';
+import { useRef, useEffect, useState } from 'react';
+
 import sheduling from '../assets/caregiverSchedule.jpg';
 import executive from '../assets/executive.jpg';
 import manager from '../assets/manager.jpg';
@@ -101,52 +102,133 @@ const clientFamilyData = {
 
 const Roles = () => {
     return (
-        <section className="py-16 px-6 flex flex-col gap-20 bg-white overflow-hidden">
-            <RoleContainer data={executiveData} alignment='left' />
-            <RoleContainer data={mamangerData} alignment='right' />
-            <RoleContainer data={schedulerData} alignment='left' />
-            <RoleContainer data={billingData} alignment='right' />
-            <RoleContainer data={salesMarketingData} alignment='left' />
-            <RoleContainer data={clientFamilyData} alignment='right' />
+        <section className="flex flex-col overflow-hidden">
+            <LeftRoleContainer data={executiveData} alignment='left' bg='bg-blue-600' text='text-white' />
+            <RightRoleContainer data={mamangerData} alignment='right' bg='bg-white' text='text-gray-700' />
+            <LeftRoleContainer data={schedulerData} alignment='left' bg='bg-green-600' text='text-white' />
+            <RightRoleContainer data={billingData} alignment='right' bg='bg-blue-600' text='text-white' />
+            <LeftRoleContainer data={salesMarketingData} alignment='left' bg='bg-white' text='text-gray-700' />
+            <RightRoleContainer data={clientFamilyData} alignment='right' bg='bg-green-600' text='text-white' />
         </section>
     )
 }
 
 export default Roles
 
+const LeftRoleContainer = ({ data, alignment, bg, text }) => {
+    const leftRef = useRef(null);
+    const [leftHeight, setLeftHeight] = useState(0);
 
-const RoleContainer = ({data, alignment}) => {
-    return(
-        <div className={`max-w-6xl mx-auto `}>
-            <div className={`w-full flex flex-col gap-10 ${alignment === 'left' ? 'lg:flex-row': 'lg:flex-row-reverse'} justify-between items-center `}>
-                <div className="text-left w-[100%] lg:w-[50%]">
-                    <ScrollInView direction="top" delay={data.delay + 0.2}>
-                        <h2 className="text-2xl md:text-2xl font-bold mb-2 text-gray-900">
+    useEffect(() => {
+        if (leftRef.current) {
+            setLeftHeight(leftRef.current.offsetHeight);
+        }
+    }, [data]);
+
+    return (
+        <div className="w-full">
+            <div className="grid grid-cols-1 lg:grid-cols-2">
+                {/* Left - Text Column */}
+                <div
+                    ref={leftRef}
+                    className={`flex flex-col gap-5 overflow-hidden p-6 ${bg}`}>
+                    <ScrollInView direction="left" delay={data.delay + 0.2}>
+                        <h2 className={`text-2xl lg:text-4xl font-normal ${text} mb-6`}>
                             {data.title}
                         </h2>
-                        <p className="text-gray-700 text-[16px] font-[700] text-lg leading-relaxed mb-4">{data.subtitle}</p>
+                        <span className={`text-[14px] lg:text-[16px] font-normal ${text} mb-6`}>
+                            {data.subtitle}
+                        </span>
                     </ScrollInView>
+
                     <ScrollInView direction={alignment} delay={data.delay + 0.2}>
-                        <p className="text-gray-700 text-[16px] text-lg leading-relaxed mb-4">{data.desc}</p>
+                        <p className={`text-base mb-6 ${text}`}>{data.desc}</p>
                     </ScrollInView>
-                    <ScrollInView direction="bottom" delay={data.delay + 0.2}>
-                        <ul className="list-disc list-inside space-y-2 text-gray-700 text-base mb-6">
-                            {data.items.map((item, index) => (
-                                <li key={index}>{item}</li>
+
+                    <ScrollInView direction="left" delay={data.delay + 0.2}>
+                        {data.items && data.items.map((item, index) => (
+                                <ul
+                                    key={index}
+                                    className="list-disc list-inside space-y-2 text-white text-base mb-6">
+                                    <li className={`${text}`}>{item}</li>
+                                </ul>
                             ))}
-                        </ul>
+                    </ScrollInView>
+
+                    <ScrollInView direction="bottom" delay={data.delay + 0.2} distance={50}>
+                        <button
+                            className={`mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 ${
+                                bg === 'bg-green-600' ? 'bg-blue-600' : 'bg-green-600'
+                            } text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition duration-500`}>
+                            Ready To Learn More ?
+                        </button>
                     </ScrollInView>
                 </div>
 
-                <ScrollInView direction={alignment === 'left' ? 'right':'left'} delay={data.delay + 0.2}>
-                    <div className="flex w-full lg:w-[100%] justify-center">
-                        <img 
-                            src={data.img} 
-                            alt="Solutions overview" 
-                            className="h-70 rounded-xl shadow-lg object-cover"/>
-                    </div>
-                </ScrollInView>
-            </div>  
+                {/* Right - Image Column */}
+                <div
+                    className="bg-gray-50 w-full lg:w-1/2 flex justify-center items-center"
+                    style={{ height: leftHeight }}>
+                    <ScrollInView className='w-full' direction={alignment === 'left' ? 'right' : 'left'} delay={data.delay + 0.2}>
+                    <img
+                        src={data.img}
+                        alt="Solutions overview"
+                        className="h-full w-full lg:min-w-[50vw] object-cover"
+                    />
+                    </ScrollInView>
+                </div>
+            </div>
         </div>
-    )
-}
+    );
+};
+
+const RightRoleContainer = ({ data, alignment, bg, text }) => {
+    return (
+        <div className="w-full h-auto ">
+            <div className={`flex flex-col-reverse lg:grid lg:grid-cols-2 grid-cols-1 h-auto`}>
+
+                {/* Image Column */}
+                <div className="flex items-center justify-center bg-gray-50 border-t">
+                    <ScrollInView direction={alignment === 'left' ? 'right' : 'left'} delay={data.delay + 0.2}>
+                        <img
+                            src={data.img}
+                            alt="Solutions overview"
+                            className="w-full h-full object-contain"/>
+                    </ScrollInView>
+                </div>
+
+                    {/* Text Column */}
+                    <div className={`flex flex-col gap-4 p-6 overflow-hidden h-auto ${bg}`}>
+                        <ScrollInView direction="right" delay={data.delay + 0.2}>
+                            <h2 className={`text-2xl lg:text-4xl font-normal ${text} mb-6`}>{data.title}</h2>
+                            <span className={`text-[14px] lg:text-[16px] font-normal ${text} mb-6`}>{data.subtitle}</span>
+                        </ScrollInView>
+
+                        <ScrollInView direction={alignment} delay={data.delay + 0.2}>
+                            <p className={`${text} text-base`}>
+                                {data.desc}
+                            </p>
+                        </ScrollInView>
+
+                        {data.items && (
+                            <ScrollInView direction="left" delay={data.delay + 0.2}>
+                                <ul className="list-disc list-inside space-y-2">
+                                    {data.items && data.items.map((item, index) => (
+                                        <li key={index} className={`${text} text-base`}>
+                                                {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </ScrollInView>
+                        )}
+
+                        <ScrollInView direction="bottom" delay={data.delay + 0.2} distance={50}>
+                            <button className="mt-4 px-10 py-3 font-semibold text-white transition duration-500 bg-green-600 border-2 border-green-950 rounded-sm hover:bg-white hover:text-gray-700">
+                                Ready To Learn More ?
+                            </button>
+                        </ScrollInView>
+                    </div>
+            </div>
+        </div>
+    );
+};

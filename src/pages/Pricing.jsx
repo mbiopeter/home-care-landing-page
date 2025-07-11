@@ -5,10 +5,12 @@ import FeaturesGrid from '../components/FeaturesGrid'
 import CustomerTestimonials from '../components/CustomerTestimonials'
 import FAQSection from '../components/FAQSection'
 import GetInTouchForm from '../components/GetInTouchForm'
+import { PricingBanner } from '../components/PricingBanner'
 
 const Pricing = () => {
     return (
         <div>
+            <PricingBanner />
             <PricingPlan />
             <AgencyPlans />
             <FeaturesGrid />

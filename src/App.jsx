@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { PrimeReactProvider } from "primereact/api";
 import ArrowUpwardOutlinedIcon from "@mui/icons-material/ArrowUpwardOutlined";
 import ScrollToTopHelper from "./components/ScrollToTop";
+import CommentRoundedIcon from '@mui/icons-material/CommentRounded';
 
 // Lazy-loaded components
 const Home = lazy(() => import("./pages/Home"));
@@ -12,6 +13,9 @@ const Products = lazy(() => import("./pages/Products"));
 const Resources = lazy(() => import("./pages/Resources"));
 const Company = lazy(() => import("./pages/Company"));
 const Pricing = lazy(() => import("./pages/Pricing"));
+const GainControl = lazy(() => import("./pages/GainControl"));
+const PayerSolutions = lazy(() => import("./pages/PayerSolutions"));
+const Demo = lazy(() => import("./pages/Demo"));
 const Upbar = lazy(() => import("./components/Upbar"));
 const Footer = lazy(() => import("./components/Footer"));
 
@@ -23,18 +27,12 @@ const Spinner = () => (
 );
 
 // Scroll-to-top button
-const Scroller = () => {
-  const handleScrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
+const Messager = () => {
   return (
-    <div className="-skew-x-12 hidden fixed z-10000 bottom-20 right-27">
-      <div
-        onClick={handleScrollToTop}
-        className="w-15 border-4 border-[#dc3545] h-15 bg-[#180c55] flex text-white items-center justify-center cursor-pointer"
-      >
-        <ArrowUpwardOutlinedIcon className="skew-x-12" />
+    <div className="hidden fixed z-10 bottom-20 right-27">
+      <div className="w-20  h-20 bg-red-500 flex text-white items-center justify-center cursor-pointer">
+        peter
+        <CommentRoundedIcon className="text-white" />
       </div>
     </div>
   );
@@ -68,17 +66,20 @@ function App() {
         <Suspense fallback={<Spinner />}>
           <ScrollToTopHelper />
           <Upbar visible={showUpbar} />
+          <Messager />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/solutions/agency" element={<AgencySolutions />} />
             <Route path="/solutions/role" element={<RoleSolutions />} />
+            <Route path="/solutions/payer" element={<PayerSolutions />} />
             <Route path="/products" element={<Products />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/company" element={<Company />} />
             <Route path="/pricing" element={<Pricing />} />
+            <Route path="/control" element={<GainControl />} />
+            <Route path="/demo" element={<Demo />} />
           </Routes>
           <Footer />
-          <Scroller />
         </Suspense>
       </Router>
     </PrimeReactProvider>

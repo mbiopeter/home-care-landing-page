@@ -8,6 +8,7 @@ import video from '../assets/video.mp4';
 import banner from '../assets/banner.png';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import ScrollInView from "./ScrollView";
+import { Link } from "react-router-dom";
 
 
 const useIsMobile = () => {
@@ -48,10 +49,10 @@ const BackgroundVideoHero = () => {
                     
                     <div className="flex flex-row gap-2 md:gap-5">
                         <ScrollInView direction="bottom" delay={0.2}>
-                            <button className="flex text-[12px] md:text-[16px] px-2 flex-row text-nowrap gap-2 py-2 md:py-3 md:px-5 cursor-pointer text-white rounded-full shadow-lg bg-[#031539] items-center">
+                            <Link to='/demo' className="flex text-[12px] md:text-[16px] px-2 flex-row text-nowrap gap-2 py-2 md:py-3 md:px-5 cursor-pointer text-white rounded-full shadow-lg bg-[#031539] items-center">
                                 Schedule a demo
                                 <ArrowForwardIcon />
-                            </button>
+                            </Link>
                         </ScrollInView>
                         <ScrollInView direction="bottom" delay={0.4}>
                         <a  href="https://www.youtube.com/watch?v=Y7f98aduVJ8" className={`glightbox z-9999 text-[12px] md:text-[16px] flex flex-row text-nowrap gap-2 px-2 py-2 md:py-3 md:px-5 cursor-pointer text-white rounded-full shadow-lg bg-[#031539] items-center`}>

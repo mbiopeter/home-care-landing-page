@@ -4,7 +4,7 @@ import ScrollInView from './ScrollView';
 
 const OurApproach = () => {
     return (
-        <section className="py-16 px-6 bg-white overflow-hidden">
+        <section className="py-16 px-6 bg-[linear-gradient(to_bottom_right,#140536FF,#5519C4FF)] overflow-hidden">
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12">
                 
                 {/* Left: Content */}
@@ -12,26 +12,26 @@ const OurApproach = () => {
                     <ScrollInView direction='left' delay={0.2}>
                         <div className="flex items-center gap-3 mb-4">
                             <Lightbulb className="text-yellow-500 text-4xl" />
-                            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+                            <h2 className="text-3xl md:text-4xl font-bold text-white">
                                 Our Approach
                             </h2>
                         </div>
                     </ScrollInView>
 
                     <ScrollInView direction='left' delay={0.4}>
-                        <h3 className="text-xl font-semibold text-gray-800 mb-4">
+                        <h3 className="text-xl font-semibold text-white mb-4">
                             Empathy Driven. Tech Enabled.
                         </h3>
                     </ScrollInView>
 
                     <ScrollInView direction='left' delay={0.5}>
-                        <p className="text-gray-800 text-lg leading-relaxed mb-4">
+                        <p className="text-white text-lg leading-relaxed mb-4">
                             At ClockInCare, we believe human connection should be supported not replaced by technology. Our approach blends compassion with intelligent tools:
                         </p>
                     </ScrollInView>
 
                     <ScrollInView direction='left' delay={0.6}>
-                        <ul className="list-disc list-inside space-y-2 text-gray-700 text-base mb-6">
+                        <ul className="list-disc list-inside space-y-2 text-white text-base mb-6">
                             <li><strong>Human-centered design</strong> that mirrors caregivers' workflows</li>
                             <li><strong>Automation</strong> to reduce paperwork, not empathy</li>
                             <li><strong>Insights & analytics</strong> to improve care outcomes</li>

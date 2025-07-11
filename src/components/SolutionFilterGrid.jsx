@@ -51,10 +51,10 @@ const smallData = {
 
 const SolutionFilterGrid = () => {
     return (
-        <section className="py-16 px-6 flex flex-col gap-20 bg-white overflow-hidden">
-            <Agency data={data} alignment='left' />
-            <Agency data={mediumData} alignment='right' />
-            <Agency data={smallData} alignment='left' />
+        <section className="py-16 flex items-center w-full  flex-col gap-20 overflow-hidden">
+            <Agency data={data} alignment='left'  text='text-gray-700' />
+                <Agency data={mediumData} alignment='right' text='text-white'/>
+            <Agency data={smallData} alignment='left' text='text-gray-700' />
         </section>
     );
 };
@@ -62,48 +62,50 @@ const SolutionFilterGrid = () => {
 export default SolutionFilterGrid;
 
 
-const Agency = ({data, alignment}) => {
+const Agency = ({data, alignment, text}) => {
     return(
-        <div className={`max-w-7xl mx-auto `}>
-            <ScrollInView direction="top" delay={0.1}>
-                <div className="text-center lg:mx-40">
-                    <p className="text-sm uppercase tracking-wider text-blue-600 font-semibold mb-2">
-                        {data.count}
-                    </p>
-                    <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-                        {data.title}
-                    </h2>
-                    <p className="text-gray-700 text-[16px] text-lg leading-relaxed mb-4">{data.desc}</p>
-                </div>
-            </ScrollInView>
-            <div className={`flex flex-col gap-10 ${alignment === 'left' ? 'lg:flex-row': 'lg:flex-row-reverse'} justify-between items-center `}>
-                <div className="text-left">
-
-                    <ScrollInView direction={alignment} delay={0.6}>
-                        <ul className="list-disc list-inside space-y-2 text-gray-700 text-base mb-6">
-                            {data.solutions.map((item, index) => (
-                                <li key={index}><strong>{item.title}</strong>{item.desc}</li>
-                            ))}
-                            
-                        </ul>
-                    </ScrollInView>
-
-                    <ScrollInView direction="bottom" delay={0.8}>
-                        <button className="mt-4 px-6 py-3 bg-blue-500 text-white rounded-md font-semibold hover:bg-blue-600 transition">
-                            Explore More
-                        </button>
-                    </ScrollInView>
-                </div>
-
-                <ScrollInView direction={alignment === 'left' ? 'right':'left'} delay={0.6}>
-                    <div className="flex w-full lg:w-[40vw] justify-center">
-                        <img 
-                            src={data.img} 
-                            alt="Solutions overview" 
-                            className="h-100 rounded-xl shadow-lg object-cover"/>
+        <div className={`overflow-hidden px-5 lg:px-30 ${alignment === 'right' && 'bg-[linear-gradient(to_bottom_right,#140536FF,#5519C4FF)]'} mx-auto `}>
+            <div className='max-w-7xl'>
+                <ScrollInView direction="top" className='pt-10' delay={0.1}>
+                    <div className="text-center lg:mx-40">
+                        <p className="text-sm uppercase tracking-wider text-blue-600 font-semibold mb-2">
+                            {data.count}
+                        </p>
+                        <h2 className={`text-3xl md:text-4xl ${text} font-bold `}>
+                            {data.title}
+                        </h2>
+                        <p className={` ${text} text-[16px] text-lg leading-relaxed mb-4`}>{data.desc}</p>
                     </div>
                 </ScrollInView>
-            </div>  
+                <div className={`flex flex-col pb-10 gap-10 ${alignment === 'left' ? 'lg:flex-row': 'lg:flex-row-reverse'} justify-between items-center `}>
+                    <div className="text-left">
+
+                        <ScrollInView direction={alignment} delay={0.6}>
+                            <ul className={`list-disc list-inside space-y-2  ${text} text-base mb-6`}>
+                                {data.solutions.map((item, index) => (
+                                    <li key={index}><strong>{item.title}</strong>{item.desc}</li>
+                                ))}
+                                
+                            </ul>
+                        </ScrollInView>
+
+                        <ScrollInView direction="bottom" delay={0.8}>
+                            <button className="mt-4 px-6 py-3 bg-blue-500 text-white rounded-md font-semibold hover:bg-blue-600 transition">
+                                Explore More
+                            </button>
+                        </ScrollInView>
+                    </div>
+
+                    <ScrollInView direction={alignment === 'left' ? 'right':'left'} delay={0.6}>
+                        <div className="flex w-[90vw] lg:w-[40vw] justify-center">
+                            <img 
+                                src={data.img} 
+                                alt="Solutions overview" 
+                                className="h-100 w-full rounded-xl shadow-lg object-cover"/>
+                        </div>
+                    </ScrollInView>
+                </div>  
+            </div>
         </div>
     )
 }

@@ -1,12 +1,12 @@
 import React from 'react';
-import pricing from '../assets/pricing.png';
+import pricing from '../assets/pricing.jpg';
 import ScrollInView from './ScrollView';
 
 const PricingPlan = () => {
     return (
-        <div className={`max-w-6xl px-6 pt-40 mx-auto `}>
+        <div className={`max-w-7xl px-6 pt-40 mx-auto `}>
             <ScrollInView direction="top" delay={0.2}>
-                <div className="text-center lg:mx-40">
+                <div className="text-center pb-10  lg:mx-40">
                     <p className="text-blue-700 text-[16px] text-lg leading-relaxed">Software Plans</p>
                     <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Pricing Plans</h2>
                 </div>
@@ -32,7 +32,7 @@ const PricingPlan = () => {
                         <img 
                             src={pricing} 
                             alt="Solutions overview" 
-                            className="h-100 rounded-xl shadow-lg object-cover"/>
+                            className="h-80 rounded-xl shadow-lg object-cover"/>
                     </div>
                 </ScrollInView>
             </div>  

@@ -11,6 +11,7 @@ import TrusteesCount from '../components/TrusteesCount'
 import BlogPreview from '../components/BlogPreview'
 import Tools from '../components/Tools'
 import Header from '../components/Header'
+import GainControlSection from '../components/GainControlSection'
 
 const Home = () => {
   return (
@@ -20,9 +21,10 @@ const Home = () => {
       {/*   <HomeCareDescription /> */}
         <CustomizableSoftware />
         <Header 
-          title='The Tools You Need to Increase Caregiver Retention' 
+          title='Why ClockInCare ?' 
           desc='Discover Some of Our Top-Performing Features to Help Boost Caregiver Retention'/>
         <Tools />
+        <GainControlSection />
         <OurApproach />
         <WhatYouGet />
         <CustomerTestimonials />

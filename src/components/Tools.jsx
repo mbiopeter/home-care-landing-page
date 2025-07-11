@@ -60,7 +60,7 @@ const LeftToolContainer = ({ data, alignment, bg, text }) => {
                         <p className={`text-base mb-6 ${text}`}>{data.desc}</p>
                     </ScrollInView>
                     <ScrollInView direction="bottom" delay={data.delay + 0.2}>
-                        <button className={`mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 ${bg === 'bg-green-600'? 'bg-blue-600':'bg-green-600'} text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition `}>
+                        <button className={`mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 ${bg === 'bg-green-600'? 'bg-blue-600':'bg-green-600'} text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition duration-500 `}>
                             Ready To Learn More ?
                         </button>
                     </ScrollInView>
@@ -103,7 +103,7 @@ const RightToolContainer = ({ data, alignment,bg, text }) => {
                         <p className={`${text} text-base mb-6`}>{data.desc}</p>
                     </ScrollInView>
                     <ScrollInView direction="bottom" delay={data.delay + 0.2}>
-                        <button className="mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 bg-green-600 text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition ">
+                        <button className="mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 bg-green-600 text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition duration-500 ">
                             Ready To Learn More ?
                         </button>
                     </ScrollInView>
