@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import ScrollInView from './ScrollView';
 import {
     Smartphone,
@@ -20,22 +21,22 @@ import {
 } from '@mui/icons-material';
 
 const features = [
-    { title: "Admin Mobile App", icon: <Smartphone /> },
-    { title: "Billing", icon: <AttachMoney /> },
-    { title: "Business Intelligence", icon: <BarChart /> },
-    { title: "Caregiver Mobile App", icon: <MedicalServices /> },
-    { title: "Caregiver Satisfaction Survey", icon: <Assessment /> },
-    { title: "Client + Family Portals", icon: <Groups /> },
-    { title: "Custom Forms", icon: <NoteAlt /> },
-    { title: "Custom Reporting", icon: <InsertChart /> },
-    { title: "Electronic Visit Verification", icon: <VerifiedUser /> },
-    { title: "Hospitalizations", icon: <LocalHospital /> },
-    { title: "Marketing", icon: <Campaign /> },
-    { title: "Medication Reminders", icon: <Medication /> },
-    { title: "Payment Processing", icon: <Payments /> },
-    { title: "Scheduling", icon: <CalendarMonth /> },
-    { title: "Two-Way Chat", icon: <Chat /> },
-    { title: "Visit Insights", icon: <Analytics /> },
+    { title: "Admin Mobile App", icon: <Smartphone />, route: "/admin-app" },
+    { title: "Billing", icon: <AttachMoney />, route: "/billing" },
+    { title: "Business Intelligence", icon: <BarChart />, route: "/business-intelligence" },
+    { title: "Caregiver Mobile App", icon: <MedicalServices />, route: "/caregiver-app" },
+    { title: "Caregiver Satisfaction Survey", icon: <Assessment />, route: "/caregiver-survey" },
+    { title: "Client + Family Portals", icon: <Groups />, route: "/client-family" },
+    { title: "Custom Forms", icon: <NoteAlt />, route: "/custom-forms" },
+    { title: "Custom Reporting", icon: <InsertChart />, route: "/custom-reporting" },
+    { title: "Electronic Visit Verification", icon: <VerifiedUser />, route: "/evv" },
+    { title: "Hospitalizations", icon: <LocalHospital />, route: "/hospitalization" },
+    { title: "Marketing", icon: <Campaign />, route: "/marketing" },
+    { title: "Medication Reminders", icon: <Medication />, route: "/medical" },
+    { title: "Payment Processing", icon: <Payments />, route: "/payment" },
+    { title: "Scheduling", icon: <CalendarMonth />, route: "/scheduling" },
+    { title: "Two-Way Chat", icon: <Chat />, route: "/chart" },
+    { title: "Visit Insights", icon: <Analytics />, route: "/visits" },
 ];
 
 const FeaturesGrid = () => {
@@ -50,10 +51,10 @@ const FeaturesGrid = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                     {features.map((feature, i) => (
                         <ScrollInView key={i} direction="bottom" delay={0.1 + i * 0.05}>
-                            <div className="border cursor-pointer border-gray-200 shadow rounded-sm p-4 flex items-center gap-4 hover:shadow-lg transition bg-white h-full">
+                            <Link to={feature.route} className="border cursor-pointer border-gray-200 shadow rounded-sm p-4 flex items-center gap-4 hover:shadow-lg transition bg-white h-full">
                                 <div className="text-blue-600">{feature.icon}</div>
                                 <span className="text-gray-800 font-medium">{feature.title}</span>
-                            </div>
+                            </Link>
                         </ScrollInView>
                     ))}
                 </div>
