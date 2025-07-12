@@ -17,4 +17,4 @@ const Payment = () => {
     )
 }
 
-export default PaymentsOutlined
+export default Payment
