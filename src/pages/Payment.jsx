@@ -10,8 +10,8 @@ const Payment = () => {
         <div >
             <FeaturesBanner 
                 bannerBg={bannerBg} 
-                heading='Secure, Hassle‑Free Home Care Payments' 
-                description='Easily invoice, accept online payments, and reconcile transactions—built to keep home care agencies, families, and payers in perfect sync.' 
+                heading='Secure, Hassle Free Home Care Payments' 
+                description='Easily invoice, accept online payments, and reconcile transactions built to keep home care agencies, families, and payers in perfect sync.' 
             />
             <PaymentProcessingComp />
             <ScheduleDemo />

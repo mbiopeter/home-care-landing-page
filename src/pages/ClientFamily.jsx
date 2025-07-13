@@ -11,7 +11,7 @@ const ClientFamily = () => {
             <FeaturesBanner 
                 bannerBg={bannerBg} 
                 heading='Stay Connected to Care at Home' 
-                description='Give clients and families real-time access to schedules, updates, and care plans—promoting transparency, trust, and peace of mind.' 
+                description='Give clients and families real-time access to schedules, updates, and care plans promoting transparency, trust, and peace of mind.' 
             />
             <ClientFamilyPortalComp />
             <ScheduleDemo />

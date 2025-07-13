@@ -11,7 +11,7 @@ const Marketing = () => {
             <FeaturesBanner 
                 bannerBg={bannerBg} 
                 heading='Grow Your Home Care Agency with Smart Marketing' 
-                description='Attract new clients and caregivers with powerful marketing tools—track leads, automate outreach, and grow your home care business with ease.' 
+                description='Attract new clients and caregivers with powerful marketing tools track leads, automate outreach, and grow your home care business with ease.' 
             />
             <MarketingSoftwareComp />
             <ScheduleDemo />

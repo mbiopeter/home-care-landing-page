@@ -11,8 +11,8 @@ const Features = () => {
         <div >
             <FeaturesBanner 
                 bannerBg={bannerBg} 
-                heading='All-in-One Home Care Software Features' 
-                description='Explore a full suite of tools designed for home care success—from scheduling and billing to caregiver communication and client engagement.' 
+                heading='All in One Home Care Software Features' 
+                description='Explore a full suite of tools designed for home care success from scheduling and billing to caregiver communication and client engagement.' 
             />
             <FeatureCategories />
             <ScheduleDemo />

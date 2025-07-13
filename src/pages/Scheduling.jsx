@@ -11,7 +11,7 @@ const Scheduling = () => {
             <FeaturesBanner 
                 bannerBg={bannerBg} 
                 heading='Simplified Scheduling for Smarter Home Care' 
-                description='Easily match caregivers to clients, avoid gaps in coverage, and manage last-minute changes—built to keep your home care operations running smoothly.' 
+                description='Easily match caregivers to clients, avoid gaps in coverage, and manage last-minute changes built to keep your home care operations running smoothly.' 
             />
             <SchedulingSoftwareComp />
             <ScheduleDemo />

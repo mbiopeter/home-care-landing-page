@@ -11,7 +11,7 @@ const Visits = () => {
             <FeaturesBanner 
                 bannerBg={bannerBg} 
                 heading='Actionable Insights from Every Home Care Visit' 
-                description='Track visit details, caregiver performance, and client outcomes—turning every visit into valuable data for better care delivery and agency growth.' 
+                description='Track visit details, caregiver performance, and client outcomes turning every visit into valuable data for better care delivery and agency growth.' 
             />
             <VisitInsightsComp />
             <ScheduleDemo />

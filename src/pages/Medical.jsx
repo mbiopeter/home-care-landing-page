@@ -11,7 +11,7 @@ const Medical = () => {
             <FeaturesBanner 
                 bannerBg={bannerBg} 
                 heading='Never Miss a Dose with Smart Medication Reminders' 
-                description='Help caregivers and clients stay on track with easy-to-use medication reminders—improving safety, adherence, and peace of mind in home care.' 
+                description='Help caregivers and clients stay on track with easy to use medication reminders improving safety, adherence, and peace of mind in home care.' 
             />
             <MedicationRemindersComp />
             <ScheduleDemo />

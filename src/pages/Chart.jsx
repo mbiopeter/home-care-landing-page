@@ -11,7 +11,7 @@ const Chart = () => {
             <FeaturesBanner 
                 bannerBg={bannerBg} 
                 heading='Real-Time Communication for Better Home Care' 
-                description='Foster stronger connections between caregivers, families, and care teams with secure, instant two-way messaging—because great care starts with clear communication.' 
+                description='Foster stronger connections between caregivers, families, and care teams with secure, instant two-way messaging because great care starts with clear communication.' 
             />
             <TwoWayChatComp />
             <ScheduleDemo />

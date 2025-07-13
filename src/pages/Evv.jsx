@@ -11,7 +11,7 @@ const Evv = () => {
             <FeaturesBanner 
                 bannerBg={bannerBg} 
                 heading='Reliable EVV for Compliant Home Care' 
-                description='Ensure accurate visit tracking and meet state compliance with easy to-use Electronic Visit Verification—built for caregivers and agencies alike.' 
+                description='Ensure accurate visit tracking and meet state compliance with easy to use Electronic Visit Verification built for caregivers and agencies alike.' 
             />
             <EVVSoftwareComp />
             <ScheduleDemo />
