@@ -32,6 +32,7 @@ const Medical = lazy(() => import("./pages/Medical"));
 const Payment = lazy(() => import("./pages/Payment"));
 const Scheduling = lazy(() => import("./pages/Scheduling"));
 const Visits = lazy(() => import("./pages/Visits"));
+const Features = lazy(() => import("./pages/Features"));
 const Upbar = lazy(() => import("./components/Upbar"));
 const Footer = lazy(() => import("./components/Footer"));
 
@@ -90,6 +91,8 @@ function App() {
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/control" element={<GainControl />} />
             <Route path="/demo" element={<Demo />} />
+            <Route path="/features" element={<Features />} />
+            {/**Categorized Routes */}
             <Route path="/admin-app" element={<AdminApp />} />
             <Route path="/billing" element={<Billing />} />
             <Route path="/business-intelligence" element={<BusinessIntelligence />} />

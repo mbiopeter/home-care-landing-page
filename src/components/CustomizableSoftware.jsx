@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import schedule from '../assets/schedule.png';
 import ScrollInView from './ScrollView';
 
@@ -34,9 +35,9 @@ const CustomizableSoftware = () => {
                         </ul>
                     </ScrollInView>
                     <ScrollInView direction="bottom" elay={0.8} >
-                        <button className="mt-4 cursor-pointer px-6 py-3 bg-blue-600 text-white rounded-sm font-semibold hover:bg-blue-700 transition">
+                        <Link to='/features' className="mt-4 cursor-pointer px-6 py-3 bg-blue-600 text-white rounded-sm font-semibold hover:bg-blue-700 transition">
                             Explore Features
-                        </button>
+                        </Link>
                     </ScrollInView>
                 </div>
             </div>
