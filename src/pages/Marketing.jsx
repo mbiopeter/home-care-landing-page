@@ -5,11 +5,14 @@ import ScheduleDemo from '../components/SheduleDemo'
 import { MarketingSoftwareComp } from '../components/MarketingSoftwareComp'
 import bannerBg from '../assets/adminappbanner.jpg';
 
-
 const Marketing = () => {
     return (
         <div >
-            <FeaturesBanner bannerBg={bannerBg} heading='Compassionate Home Care, Made Simple' description='Empowering caregivers and families with intuitive tools for managing care, scheduling visits, and improving quality of life at home.'/>
+            <FeaturesBanner 
+                bannerBg={bannerBg} 
+                heading='Grow Your Home Care Agency with Smart Marketing' 
+                description='Attract new clients and caregivers with powerful marketing tools—track leads, automate outreach, and grow your home care business with ease.' 
+            />
             <MarketingSoftwareComp />
             <ScheduleDemo />
         </div>

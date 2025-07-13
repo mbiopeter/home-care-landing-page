@@ -5,11 +5,14 @@ import ScheduleDemo from '../components/SheduleDemo'
 import { EVVSoftwareComp } from '../components/EVVSoftwareComp'
 import bannerBg from '../assets/adminappbanner.jpg';
 
-
 const Evv = () => {
     return (
         <div >
-            <FeaturesBanner bannerBg={bannerBg} heading='Compassionate Home Care, Made Simple' description='Empowering caregivers and families with intuitive tools for managing care, scheduling visits, and improving quality of life at home.'/>
+            <FeaturesBanner 
+                bannerBg={bannerBg} 
+                heading='Reliable EVV for Compliant Home Care' 
+                description='Ensure accurate visit tracking and meet state compliance with easy to-use Electronic Visit Verification—built for caregivers and agencies alike.' 
+            />
             <EVVSoftwareComp />
             <ScheduleDemo />
         </div>

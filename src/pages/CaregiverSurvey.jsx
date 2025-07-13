@@ -5,11 +5,14 @@ import ScheduleDemo from '../components/SheduleDemo'
 import { CaregiverSurveyComp } from '../components/CaregiverSurveyComp'
 import bannerBg from '../assets/adminappbanner.jpg';
 
-
 const CaregiverSurvey = () => {
     return (
         <div >
-            <FeaturesBanner bannerBg={bannerBg} heading='Compassionate Home Care, Made Simple' description='Empowering caregivers and families with intuitive tools for managing care, scheduling visits, and improving quality of life at home.'/>
+            <FeaturesBanner 
+                bannerBg={bannerBg} 
+                heading='Listening to Those Who Care' 
+                description='Gather valuable feedback from caregivers to improve care delivery, boost satisfaction, and build a stronger home care team.' 
+            />
             <CaregiverSurveyComp />
             <ScheduleDemo />
         </div>

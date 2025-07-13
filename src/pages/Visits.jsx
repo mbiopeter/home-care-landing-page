@@ -4,13 +4,15 @@ import { FeaturesBanner } from '../components/AdminAppBanner'
 import ScheduleDemo from '../components/SheduleDemo'
 import { VisitInsightsComp } from '../components/VisitInsightsComp'
 import bannerBg from '../assets/adminappbanner.jpg';
-import { PaymentsOutlined } from '@mui/icons-material';
-
 
 const Visits = () => {
     return (
         <div >
-            <FeaturesBanner bannerBg={bannerBg} heading='Compassionate Home Care, Made Simple' description='Empowering caregivers and families with intuitive tools for managing care, scheduling visits, and improving quality of life at home.'/>
+            <FeaturesBanner 
+                bannerBg={bannerBg} 
+                heading='Actionable Insights from Every Home Care Visit' 
+                description='Track visit details, caregiver performance, and client outcomes—turning every visit into valuable data for better care delivery and agency growth.' 
+            />
             <VisitInsightsComp />
             <ScheduleDemo />
         </div>

@@ -5,11 +5,14 @@ import ScheduleDemo from '../components/SheduleDemo'
 import { ClientFamilyPortalComp } from '../components/ClientFamilyPortalComp'
 import bannerBg from '../assets/adminappbanner.jpg';
 
-
 const ClientFamily = () => {
     return (
         <div >
-            <FeaturesBanner bannerBg={bannerBg} heading='Compassionate Home Care, Made Simple' description='Empowering caregivers and families with intuitive tools for managing care, scheduling visits, and improving quality of life at home.'/>
+            <FeaturesBanner 
+                bannerBg={bannerBg} 
+                heading='Stay Connected to Care at Home' 
+                description='Give clients and families real-time access to schedules, updates, and care plans—promoting transparency, trust, and peace of mind.' 
+            />
             <ClientFamilyPortalComp />
             <ScheduleDemo />
         </div>
