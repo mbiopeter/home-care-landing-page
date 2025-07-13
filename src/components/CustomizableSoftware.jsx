@@ -34,7 +34,7 @@ const CustomizableSoftware = () => {
                             <li><strong>Forms & workflow templates</strong> for rapid customization</li>
                         </ul>
                     </ScrollInView>
-                    <ScrollInView direction="bottom" elay={0.8} >
+                    <ScrollInView direction="bottom" elay={0.8} distance={30} >
                         <Link to='/features' className="mt-4 cursor-pointer px-6 py-3 bg-blue-600 text-white rounded-sm font-semibold hover:bg-blue-700 transition">
                             Explore Features
                         </Link>
