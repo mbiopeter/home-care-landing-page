@@ -1,5 +1,6 @@
 import { Checklist, AccessTime, Group } from '@mui/icons-material';
 import ScrollInView from './ScrollView';
+import { Link } from 'react-router-dom';
 
 const features = [
     {
@@ -8,7 +9,8 @@ const features = [
         description:
         "Empower caregivers to stay organized with dynamic checklists, priority flags, and completion tracking. Admins can easily monitor progress in real time.",
         delay: 0.2,
-        directon:'left'
+        directon:'left',
+        route:'/scheduling',
     },
     {
         icon: <AccessTime className="text-purple-600 text-5xl" />,
@@ -16,7 +18,8 @@ const features = [
         description:
         "Precise clock-in/out with GPS verification ensures compliance and accountability. View hours logged, breaks taken, and shift history at a glance.",
         delay: 0.4,
-        directon:'bottom'
+        directon:'bottom',
+        route:'/visits',
     },
     {
         icon: <Group className="text-green-600 text-5xl" />,
@@ -24,7 +27,8 @@ const features = [
         description:
         "Keep your team in sync with secure, HIPAA-compliant messaging. Share updates, broadcast announcements, and tag staff in real time.",
         delay: 0.6,
-        directon:'right'
+        directon:'right',
+        route:'/chart',
     },
 ];
 
@@ -58,9 +62,9 @@ const WhatYouGet = () => {
                                 {feature.description}
                             </p>
                             </div>
-                            <button className="mt-auto cursor-pointer  text-sm font-bold text-blue-600 hover:underline">
+                            <Link to={feature.route} className="mt-auto cursor-pointer  text-sm font-bold text-blue-600 hover:underline">
                                 Learn More →
-                            </button>
+                            </Link>
                         </div>
                     </ScrollInView>
                 ))}
