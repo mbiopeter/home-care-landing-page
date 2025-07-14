@@ -1,8 +1,10 @@
 import ScrollInView from './ScrollView';
 import blog from '../assets/blog.jpg'
+import { Link } from 'react-router-dom';
 
 const blogPosts = [
     {
+        id:1,
         title: "5 Ways to Streamline Caregiver Scheduling",
         image: blog,
         date: "June 20, 2025",
@@ -10,6 +12,7 @@ const blogPosts = [
         direction:'left'
     },
     {
+        id:2,
         title: "Compliance in Home Care: A Practical Guide",
         image: blog,
         date: "May 14, 2025",
@@ -17,6 +20,7 @@ const blogPosts = [
         direction:'bottom'
     },
     {
+        id:3,
         title: "Why Empathy Should Drive CareTech Design",
         image: blog,
         date: "April 9, 2025",
@@ -50,9 +54,9 @@ const BlogPreview = () => {
                                         {post.title}
                                     </h3>
                                     <p className="text-gray-600 text-sm mb-4">{post.excerpt}</p>
-                                    <a href="#" className="text-blue-600 font-medium hover:underline  mt-auto">
+                                    <Link to={`blogs/${post.id}`} className="text-blue-600 font-medium hover:underline  mt-auto">
                                         Read More →
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
                         </ScrollInView>

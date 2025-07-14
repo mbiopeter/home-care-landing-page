@@ -5,16 +5,19 @@ import app from '../assets/caregiverApp.jpg';
 import matching from '../assets/caregiverMatching.jpg';
 import survey from '../assets/caregiverSurvey.jpg';
 import ScrollInView from './ScrollView';
+import { Link } from 'react-router-dom';
 
 const schedulingData = {
     subtitle:'Efficient and Accurate Scheduling',
     desc:'Scheduling is at the heart of your agency’s growth and success. ClickInCare’s caregiver scheduling software uses intuitive and intelligent algorithms to make scheduling quicker and with fewer errors. Drag and drop functionality makes schedule changes effortless and caregivers love how easy our mobile app makes clock in/out and visit documentation.',
     img:sheduling,
+    route:'/scheduling-details',
     delay:1.0,
 }
 const matchingData = {
     subtitle:'Fostering Caregiver and Client Relationships',
     desc:'Intelligent algorithms identify the best caregiver for the shift based on skills, availability, overtime, schedule history, and even preferences such as pet allergies.',
+    route:'/caregiver-details',
     img:matching,
     delay:1.0,
 }
@@ -22,6 +25,7 @@ const matchingData = {
 const surveyData = {
     subtitle:'Increased Caregiver Job Satisfaction',
     desc:'Aid in your retention efforts by delivering specific and custom questions to your caregivers via push notifications in the ClickInCare Mobile App, giving you a real-time look into your staff’s job satisfaction.',
+    route:'/caregiver-satifaction',
     img:survey,
     delay:1.0,
 }
@@ -30,6 +34,7 @@ const appData = {
     subtitle:'A More Efficient and Compliant Care Process',
     desc:'When using the ClickInCare mobile app, caregivers are equipped with all the necessary information needed to perform a smooth client visit, including visit location & GPS, important client notes, ADLs, care plans, and more, while remaining compliant with state EVV regulations.',
     img:app,
+    route:'/caregiver-compliance',
     delay:1.0,
 }
 
@@ -60,9 +65,9 @@ const LeftToolContainer = ({ data, alignment, bg, text }) => {
                         <p className={`text-base mb-6 ${text}`}>{data.desc}</p>
                     </ScrollInView>
                     <ScrollInView direction="bottom" delay={data.delay + 0.2}>
-                        <button className={`mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 ${bg === 'bg-green-600'? 'bg-blue-600':'bg-green-600'} text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition duration-500 `}>
+                        <Link to={data.route} className={`mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 ${bg === 'bg-green-600'? 'bg-blue-600':'bg-green-600'} text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition duration-500 `}>
                             Ready To Learn More ?
-                        </button>
+                        </Link>
                     </ScrollInView>
                 </div>
 
@@ -103,9 +108,9 @@ const RightToolContainer = ({ data, alignment,bg, text }) => {
                         <p className={`${text} text-base mb-6`}>{data.desc}</p>
                     </ScrollInView>
                     <ScrollInView direction="bottom" delay={data.delay + 0.2}>
-                        <button className="mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 bg-green-600 text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition duration-500 ">
+                        <Link to={data.route} className="mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 bg-green-600 text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition duration-500 ">
                             Ready To Learn More ?
-                        </button>
+                        </Link>
                     </ScrollInView>
                 </div>
             </div>

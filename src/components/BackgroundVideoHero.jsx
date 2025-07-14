@@ -76,64 +76,29 @@ export default BackgroundVideoHero;
 
 const scrollItems = [
     {
-      type: "Resource",
-      title: "Meet DistrictPulse™ a data analytics tool by Skyward & Amazon Web Services.",
-      link: "#",
-      linkText: "Learn more"
+        type: "Resource",
+        title: "Meet DistrictPulse™ a data analytics tool by Skyward & Amazon Web Services.",
+        link: "/resources",
+        linkText: "Learn more"
     },
     {
-      type: "Resource",
-      title: "Qmlativ - the latest and greatest SIS & ERP for education teams.",
-      link: "#",
-      linkText: "Learn more about Qmlativ"
+        type: "News",
+        title: "Leader in Excellence nominations are now open!",
+        link: "/blogs",
+        linkText: "Nominate your standout"
     },
     {
-      type: "News",
-      title: "Leader in Excellence nominations are now open!",
-      link: "#",
-      linkText: "Nominate your standout"
+        type: "Blog",
+        title: "Top 5 Technology Trends Impacting Home Care Agencies in 2024.",
+        link: "/blogs",
+        linkText: "Explore trends"
     },
+    
     {
-      type: "Guide",
-      title: "2024 Home Care Compliance Checklist: What You Need to Know.",
-      link: "#",
-      linkText: "Read the checklist"
-    },
-    {
-      type: "Blog",
-      title: "Top 5 Technology Trends Impacting Home Care Agencies in 2024.",
-      link: "#",
-      linkText: "Explore trends"
-    },
-    {
-      type: "Whitepaper",
-      title: "Improving Caregiver Retention with Effective Communication Tools.",
-      link: "#",
-      linkText: "Download whitepaper"
-    },
-    {
-      type: "Case Study",
-      title: "How ABC Agency Scaled Their Services by 30% with AxisCare.",
-      link: "#",
-      linkText: "Read case study"
-    },
-    {
-      type: "Webinar",
-      title: "Streamlining Operations with Automated Scheduling – Register Now!",
-      link: "#",
-      linkText: "Register here"
-    },
-    {
-      type: "Update",
-      title: "New Features: Voice Notes, Task Templates, and More!",
-      link: "#",
-      linkText: "See what’s new"
-    },
-    {
-      type: "Survey",
-      title: "Take our Home Care Industry Feedback Survey!",
-      link: "#",
-      linkText: "Take the survey"
+        type: "Update",
+        title: "New Features: Voice Notes, Task Templates, and More!",
+        link: "/blogs",
+        linkText: "See what’s new"
     },
 ];
 
@@ -170,9 +135,9 @@ const ScrollableContainer = () => {
                             <h3 className="font-semibold text-gray-800 mb-2">
                                 {item.title}
                             </h3>
-                            <a href={item.link} className="text-blue-600 text-sm font-medium flex items-center">
+                            <Link to={item.link} className="text-blue-600 text-sm font-medium flex items-center">
                                 {item.linkText} <ArrowForwardIcon fontSize="small" className="ml-1" />
-                            </a>
+                            </Link>
                         </div>
                     </ScrollInView>
                 ))}

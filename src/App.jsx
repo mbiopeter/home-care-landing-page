@@ -33,6 +33,12 @@ const Payment = lazy(() => import("./pages/Payment"));
 const Scheduling = lazy(() => import("./pages/Scheduling"));
 const Visits = lazy(() => import("./pages/Visits"));
 const Features = lazy(() => import("./pages/Features"));
+const SchedulingDetails = lazy(() => import("./pages/SchedulingDetails"));
+const CaregiverDetails = lazy(() => import("./pages/CaregiverDetails"));
+const CaregiverSatifactionDetails = lazy(() => import("./pages/CaregiverSatifactionDetails"));
+const CaregiverComplianceDetails = lazy(() => import("./pages/CaregiverComplianceDetails"));
+const OurApproachDetails = lazy(() => import("./pages/OurApproachDetails"));
+const Blogs = lazy(() => import("./pages/Blogs"));
 const Upbar = lazy(() => import("./components/Upbar"));
 const Footer = lazy(() => import("./components/Footer"));
 
@@ -109,6 +115,12 @@ function App() {
             <Route path="/payment" element={<Payment />} />
             <Route path="/scheduling" element={<Scheduling />} />
             <Route path="/visits" element={<Visits />} />
+            <Route path="/scheduling-details" element={<SchedulingDetails />} />
+            <Route path="/caregiver-details" element={<CaregiverDetails />} />
+            <Route path="/caregiver-satifaction" element={<CaregiverSatifactionDetails />} />
+            <Route path="/caregiver-compliance" element={<CaregiverComplianceDetails />} />
+            <Route path="/our-approach" element={<OurApproachDetails />} />
+            <Route path="/blogs/:id?" element={<Blogs />} />
           </Routes>
           <Footer />
         </Suspense>

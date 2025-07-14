@@ -1,5 +1,6 @@
 import ScrollInView from './ScrollView';
 import blogImg from '../assets/blog.jpg';
+import { Link } from 'react-router-dom';
 
 const resources = [
     {
@@ -180,12 +181,11 @@ const ResourcesGrids = () => {
                                         {item.title}
                                     </h3>
                                     <p className="text-gray-600 text-sm mb-4">{item.excerpt}</p>
-                                    <a
-                                        href="#"
-                                        className="text-blue-600 font-medium hover:underline mt-auto"
-                                    >
+                                    <Link 
+                                        to="/blogs"
+                                        className="text-blue-600 font-medium hover:underline mt-auto">
                                         Read More →
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
                         </ScrollInView>

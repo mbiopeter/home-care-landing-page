@@ -1,6 +1,7 @@
 import { Lightbulb } from '@mui/icons-material';
 import approachImg from '../assets/approach.png';
 import ScrollInView from './ScrollView';
+import { Link } from 'react-router-dom';
 
 const OurApproach = () => {
     return (
@@ -39,10 +40,10 @@ const OurApproach = () => {
                         </ul>
                     </ScrollInView>
 
-                    <ScrollInView direction="bottom" delay={0.8}>
-                        <button className="mt-4 px-6 py-3 bg-yellow-500 text-white rounded-md font-semibold hover:bg-yellow-600 transition">
+                    <ScrollInView direction="bottom" distance={50} delay={0.8}>
+                        <Link to="/our-approach" className="mt-4 px-6 py-3 bg-yellow-500 text-white rounded-md font-semibold hover:bg-yellow-600 transition">
                             Learn More
-                        </button>
+                        </Link>
                     </ScrollInView>
                 </div>
 
