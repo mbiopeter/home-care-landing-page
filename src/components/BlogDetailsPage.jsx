@@ -147,7 +147,7 @@ const BlogDetailsComp = () => {
                         <button
                             key={cat}
                             onClick={() => handleCategorySelect(cat)}
-                            className={`px-5 py-2 rounded-full text-sm font-medium transition 
+                            className={`px-5 py-2 rounded-full text-sm cursor-pointer font-medium transition 
                                 ${selectedCategory === cat
                                     ? "bg-blue-600 text-white"
                                     : "bg-white border border-gray-300 text-gray-700 hover:bg-blue-50"}`}>
@@ -162,7 +162,7 @@ const BlogDetailsComp = () => {
                         <ScrollInView direction="bottom" delay={index * 0.1} key={blog.id}>
                             <article
                                 onClick={() => navigate(`/blogs/${blog.id}`)}
-                                className="bg-white rounded-xl shadow-sm overflow-hidden cursor-pointer transition hover:shadow-md">
+                                className="bg-white rounded-xl shadow-sm overflow-hidden transition">
                                 <img
                                     src={blog.image}
                                     alt={blog.title}

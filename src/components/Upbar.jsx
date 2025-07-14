@@ -10,7 +10,7 @@ import homecare1 from '../assets/homecare1.jpg';
 import MenuIcon from '@mui/icons-material/Menu';
 
 const menuItems = [
-    { title: 'Why Clockincare',route:'/' }, { title: 'Solutions', route:'/solutions/agency' }, { title: 'Featutes', route:'/features' }, { title: 'Resources',route:'/resources' }, { title: 'Company',route:'/company'},{title:'Pricing',route:'/pricing'}
+    { title: 'Why Clockincare',route:'/' }, { title: 'Solutions', route:'/solutions/agency' }, { title: 'Featutes', route:'/features' },{title:'Pricing',route:'/pricing'}, { title: 'Resources',route:'/resources' }, { title: 'Company',route:'/company'}
 ];
 
 
