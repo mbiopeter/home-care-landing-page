@@ -38,6 +38,9 @@ const CaregiverDetails = lazy(() => import("./pages/CaregiverDetails"));
 const CaregiverSatifactionDetails = lazy(() => import("./pages/CaregiverSatifactionDetails"));
 const CaregiverComplianceDetails = lazy(() => import("./pages/CaregiverComplianceDetails"));
 const OurApproachDetails = lazy(() => import("./pages/OurApproachDetails"));
+const WebinersComp = lazy(() => import("./components/WebinersComp"));
+const WebinersRegistration = lazy(() => import("./components/WebinersRegistrations"));
+const CustomerSupport= lazy(() => import("./pages/CustomerSupport"));
 const Blogs = lazy(() => import("./pages/Blogs"));
 const Upbar = lazy(() => import("./components/Upbar"));
 const Footer = lazy(() => import("./components/Footer"));
@@ -121,6 +124,9 @@ function App() {
             <Route path="/caregiver-compliance" element={<CaregiverComplianceDetails />} />
             <Route path="/our-approach" element={<OurApproachDetails />} />
             <Route path="/blogs/:id?" element={<Blogs />} />
+            <Route path="/webiners/" element={<WebinersComp />} />
+            <Route path="/webiners/registration" element={<WebinersRegistration />} />
+            <Route path="/customer-support" element={<CustomerSupport />} />
           </Routes>
           <Footer />
         </Suspense>

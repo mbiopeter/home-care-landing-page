@@ -62,7 +62,7 @@ const LeftToolContainer = ({ data, alignment, bg, text }) => {
                         <span className={`text-2xl lg:text-4xl font-normal ${text} mb-6`}>{data.subtitle}</span>
                     </ScrollInView>
                     <ScrollInView  direction="left" delay={data.delay + 0.3}>
-                        <hr className='w-30 border-none h-1 bg-blue-900 rounded-full' />
+                        <hr className={`w-30 border-none h-1  ${bg === 'bg-green-600'? 'bg-blue-600':'bg-green-600'} rounded-full`} />
                     </ScrollInView>
                     
                     <ScrollInView direction={alignment} delay={data.delay + 0.2}>
@@ -109,7 +109,7 @@ const RightToolContainer = ({ data, alignment,bg, text }) => {
                         <span className={`text-2xl lg:text-4xl font-normal ${text} mb-6`}>{data.subtitle}</span>
                     </ScrollInView>
                     <ScrollInView  direction="right" delay={data.delay + 0.3}>
-                        <hr className='w-30 border-none h-1 bg-blue-900 rounded-full' />
+                        <hr className={`w-30 border-none h-1 bg-blue-900 rounded-full  ${bg === 'bg-green-600'? 'bg-blue-600':'bg-green-600'}`} />
                     </ScrollInView>
                     <ScrollInView direction={alignment} delay={data.delay + 0.2}>
                         <p className={`${text} text-base mb-6`}>{data.desc}</p>

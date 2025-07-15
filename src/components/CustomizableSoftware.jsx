@@ -3,8 +3,32 @@ import schedule from '../assets/schedule.png';
 import ScrollInView from './ScrollView';
 
 const CustomizableSoftware = () => {
+    const pulseStyle = {
+        animation: 'colorPulse 10s ease-in-out infinite',
+    };
+
+    const styleTag = `
+        @keyframes colorPulse {
+        0%, 100% {
+            background-color: #2563eb;
+        }
+        25% {
+            background-color: #D8A61DFF;
+        }
+        50% {
+            background-color: #D8491DFF;
+        }
+        75% {
+            background-color: #42D81DFF;
+        }
+        100% {
+            background-color: #D81D9AFF;
+        }
+    }`;
+
     return (
         <section className="py-16 px-6 bg-[linear-gradient(to_bottom_right,#5519C4FF,#140536FF)] overflow-hidden">
+            <style>{styleTag}</style>
             <div className="max-w-7xl pt-20 mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12">
                 {/* Left: Image */}
                 <ScrollInView direction='left' delay={0.6} >
@@ -34,11 +58,14 @@ const CustomizableSoftware = () => {
                             <li><strong>Forms & workflow templates</strong> for rapid customization</li>
                         </ul>
                     </ScrollInView>
-                    <ScrollInView direction="bottom" elay={0.8} distance={30} >
-                        <Link to='/features' className="mt-4 cursor-pointer px-6 py-3 bg-blue-600 text-white rounded-sm font-semibold hover:bg-blue-700 transition">
-                            Explore Features
-                        </Link>
-                    </ScrollInView>
+                <ScrollInView direction="bottom" elay={0.8} distance={30}>
+                    <Link
+                        to="/features"
+                        style={pulseStyle}
+                        className="mt-4 cursor-pointer px-6 py-3 bg-blue-600 text-white rounded-sm font-semibold animate-pulse">
+                        Explore Features
+                    </Link>
+                </ScrollInView>
                 </div>
             </div>
         </section>

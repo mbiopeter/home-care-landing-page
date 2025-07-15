@@ -45,13 +45,13 @@ const Upbar = ({visible }) => {
                             <Link to='/demo' className="bg-gray-700 hover:bg-blue-900 cursor-pointer text-white px-4 py-2 text-[14px]">
                                 REQUEST A DEMO
                             </Link>
-                            <span className="text-gray-700 text-[16px] cursor-pointer hover:underline">WEBINARS</span>
+                            <Link to="/webiners" className="text-gray-700 text-[16px] cursor-pointer hover:underline">WEBINARS</Link>
                         </div>
                         <div className="flex text-[16px] font-[300] space-x-6 items-center text-gray-700">
-                            <div className="flex items-center space-x-1 cursor-pointer hover:text-blue-700">
+                            <Link to="/customer-support" className="flex items-center space-x-1 cursor-pointer hover:text-blue-700">
                                 <HeadsetMicIcon sx={{ fontSize: 22 }} />
                                 <span>Customer Support</span>
-                            </div>
+                            </Link>
                             <div className="flex items-center space-x-1 cursor-pointer hover:text-blue-700">
                                 <LoginIcon sx={{ fontSize: 22 }} />
                                 <span>Customer Login</span>
