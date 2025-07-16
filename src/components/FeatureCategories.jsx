@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import operation from "../assets/operationfeatures.jpg";
 import caregiver from "../assets/caregiverfeatures.jpg";
 import analytic from "../assets/analyticfeatures.jpg";
@@ -48,8 +47,8 @@ const FeatureCategories = () => {
 
     const toggleExpand = (index) => {
         setExpanded((prev) => ({
-        ...prev,
-        [index]: !prev[index],
+            ...prev,
+            [index]: !prev[index],
         }));
     };
 
@@ -58,19 +57,19 @@ const FeatureCategories = () => {
             {categories.map((cat, index) => {
                 const isOpen = expanded[index];
                 return (
-                    <ScrollInView duration={index+1 * 0.5} direction="bottom" distance={50}>
-                        <div key={index} className="bg-white rounded border  border-gray-300 overflow-hidden shadow hover:shadow-md transition">
-                            <img src={cat.image} alt={cat.title} className="w-full h-48 object-cover"/>
+                    <ScrollInView key={index} duration={(index + 1) * 0.5} direction="bottom" distance={50}>
+                        <div className="bg-white rounded border border-gray-300 overflow-hidden shadow hover:shadow-md transition">
+                            <img src={cat.image} alt={cat.title} className="w-full h-48 object-cover" />
                             <div className="p-4">
-                                <div className="flex items-center justify-between">
-                                    <h2 className="text-lg font-semibold">{cat.title}</h2>
-                                    <button onClick={() => toggleExpand(index)} className={`transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}>
-                                        <ExpandMoreIcon />
-                                    </button>
-                                </div>
+                                <button
+                                    onClick={() => toggleExpand(index)}
+                                    className={`w-full flex justify-between items-center px-4 py-3 border border-gray-300 rounded text-left font-semibold text-white hover:bg-blue-900-100 transition ${isOpen ? "bg-blue-500" : "bg-blue-700"}`}>
+                                    <span>{cat.title}</span>
+                                    <span className="text-xl font-bold">{isOpen ? "-" : "+"}</span>
+                                </button>
 
                                 <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-96 opacity-100 mt-3" : "max-h-0 opacity-0"}`}>
-                                    <ul className="space-y-2">
+                                    <ul className="space-y-2 mt-2">
                                         {cat.links.map((link, i) => (
                                             <li key={i}>
                                                 <Link to={link.route} className="text-sm text-gray-700 hover:text-blue-600 block">

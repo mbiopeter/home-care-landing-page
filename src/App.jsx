@@ -41,6 +41,9 @@ const OurApproachDetails = lazy(() => import("./pages/OurApproachDetails"));
 const WebinersComp = lazy(() => import("./components/WebinersComp"));
 const WebinersRegistration = lazy(() => import("./components/WebinersRegistrations"));
 const CustomerSupport= lazy(() => import("./pages/CustomerSupport"));
+const Licensing = lazy(() => import("./pages/Licensing"));
+const TechSupport = lazy(() => import("./pages/TechSupport"));
+const Software = lazy(() => import("./pages/Software"));
 const Blogs = lazy(() => import("./pages/Blogs"));
 const Upbar = lazy(() => import("./components/Upbar"));
 const Footer = lazy(() => import("./components/Footer"));
@@ -127,6 +130,9 @@ function App() {
             <Route path="/webiners/" element={<WebinersComp />} />
             <Route path="/webiners/registration" element={<WebinersRegistration />} />
             <Route path="/customer-support" element={<CustomerSupport />} />
+            <Route path="/customer-support/licensing" element={<Licensing />} />
+            <Route path="/customer-support/tech" element={<TechSupport />} />
+            <Route path="/customer-support/Software-release" element={<Software />} />
           </Routes>
           <Footer />
         </Suspense>
