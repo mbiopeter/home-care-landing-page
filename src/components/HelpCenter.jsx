@@ -58,19 +58,19 @@ const HelpCenter = () => {
                         <div className="space-y-3 text-[16px] text-gray-700">
                             <div>
                                 <strong>Licensing inquiries</strong><br />
-                                <a href="mailto:license@safi.com" className="text-blue-600">license@safi.com</a>
+                                <a href="mailto:license@clockincare.com" className="text-blue-600">license@clockincare.com</a>
                             </div>
                             <div>
                                 <strong>General inquiries</strong><br />
-                                <a href="mailto:info@safi.com" className="text-blue-600">info@safi.com</a>
+                                <a href="mailto:info@clockincare.com" className="text-blue-600">info@clockincare.com</a>
                             </div>
                             <div>
                                 <strong>Support inquiries</strong><br />
-                                <a href="mailto:support@safi.com" className="text-blue-600">support@safi.com</a>
+                                <a href="mailto:support@clockincare.com" className="text-blue-600">support@clockincare.com</a>
                             </div>
                             <div>
                                 <strong>Academic inquiries</strong><br />
-                                <a href="mailto:academic@safi.com" className="text-blue-600">academic@safi.com</a>
+                                <a href="mailto:academic@clockincare.com" className="text-blue-600">academic@clockincare.com</a>
                             </div>
                         </div>
                     </div>
