@@ -46,7 +46,7 @@ const HelpCenter = () => {
     const [selectedVideo, setSelectedVideo] = useState(videoList[0]);
 
     return (
-        <div className='flex  justify-center'>
+        <div className='flex overflow-hidden  justify-center'>
             <div className="flex w-7xl flex-col md:flex-row gap-6 p-6 bg-white">
                 {/* Left Panel: Contact Info */}
                 <ScrollInView className='w-full md:w-1/4 h-auto' direction="left" delay={0.1}>
