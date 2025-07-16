@@ -85,7 +85,7 @@ const WebinarsComp = () => {
     const renderCards = (events, isPast = false) =>
         events.map((event, index) => (
             <ScrollInView key={index} direction="bottom" delay={0.1 + index * 0.1}>
-                <div className="bg-white rounded-xl overflow-hidden shadow-md max-w-md mx-auto md:mx-0 hover:-translate-y-5 transition-all duration-300">
+                <div className="bg-white rounded-xl overflow-hidden shadow-md max-w-md mx-auto md:mx-0 hover:-translate-y-5 transition-all duration-300 flex flex-col h-full">
                     <div className="relative">
                         <img src={event.image} alt="Webinar Preview" className="w-full h-56 object-cover" />
                         <div className="absolute top-2 left-0 bg-[#001f5b] text-white text-xs font-medium px-2 py-1 rounded-br-2xl rounded-tr-2xl">
