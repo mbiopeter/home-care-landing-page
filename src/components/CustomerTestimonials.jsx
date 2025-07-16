@@ -145,11 +145,6 @@ const CustomerTestimonials = () => {
                                         <p className="text-xl font-bold text-gray-900">{t.agency}</p>
                                         <p className="text-sm text-gray-500">{t.name}</p>
                                     </div>
-                                    <div className="flex justify-center text-yellow-500">
-                                        {Array.from({ length: t.rating }).map((_, idx) => (
-                                            <Star key={idx} fontSize="small" />
-                                        ))}
-                                    </div>
                                 </div>
                             </ScrollInView>
                         );
