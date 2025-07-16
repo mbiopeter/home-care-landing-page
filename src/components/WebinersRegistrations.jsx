@@ -1,19 +1,28 @@
 import React from 'react';
 import ScrollInView from './ScrollView';
 import banner from '../assets/blog.jpg';
+import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
+import { Link } from 'react-router-dom';
 
 const WebinersRegistration = () => {
     return (
         <div className="text-gray-700 w-full font-sans">
-            <section className="bg-[#e8eefc] pt-20 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
+            <section className="bg-[#e8eefc] pt-35 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
                 {/* Left Side Content */}
                 <div className="flex flex-col justify-center px-10 md:px-20 gap-4">
+
+                    <ScrollInView direction="left" delay={0.3}>
+                        <Link to="/webiners" className="text-gray-600 text-[16px] hover:text-blue-700 cursor-pointer mt-4">
+                            <ArrowBackIosNewIcon className='p-1' />  Back to homepage
+                        </Link>
+                    </ScrollInView>
+
                     <ScrollInView direction="left" delay={0.2}>
                         <span className="text-[#0B5CFF] text-sm font-medium">Zoom Webinar Team | Jul 15, 8 PM GMT+3</span>
                     </ScrollInView>
 
                     <ScrollInView direction="left" delay={0.3}>
-                        <h1 className="text-2xl md:text-4xl font-semibold leading-tight text-[#041536]">
+                        <h1 className="text-2xl md:text-3xl font-semibold leading-tight text-[#041536]">
                             Supercharge Your Efficiency: Zoom’s top time-saving features for your growing business
                         </h1>
                     </ScrollInView>

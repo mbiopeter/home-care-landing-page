@@ -1,45 +1,51 @@
 import React, { useState } from 'react';
 import { Search } from '@mui/icons-material';
 import blog from '../assets/blog.jpg';
-import ScrollInView from './ScrollView'; // ✅ Import ScrollInView
+import ScrollInView from './ScrollView';
 import { Link } from 'react-router-dom';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
 
 const allWebinarsData = [
-    // Webinar data unchanged...
     {
         title: "Mastering Virtual Collaboration with Zoom Workplace",
         date: "Jul 18, 8 PM GMT+3",
         tag: "Zoom Workplace",
+        location: "Online",
         image: blog
     },
     {
         title: "Leveraging AI for Better Customer Service",
         date: "Jul 20, 7 PM GMT+3",
         tag: "Zoom Contact Center",
+        location: "Riyadh, Saudi Arabia",
         image: blog
     },
     {
         title: "Healthcare Trends 2025: Telehealth & Zoom Integration",
         date: "Jul 25, 6 PM GMT+3",
         tag: "Healthcare",
+        location: "Doha, Qatar",
         image: blog
     },
     {
         title: "Zoom Security Essentials: Stay Protected in 2024",
         date: "Jun 10, 8 PM GMT+3",
         tag: "Security",
+        location: "Online",
         image: blog
     },
     {
         title: "Reimagining Education: Hybrid Learning with Zoom",
         date: "Jun 3, 6 PM GMT+3",
         tag: "Education",
+        location: "Beirut, Lebanon",
         image: blog
     },
     {
         title: "Scaling Remote Teams: Best Practices from 2024",
         date: "May 22, 5 PM GMT+3",
         tag: "Remote Work",
+        location: "Online",
         image: blog
     },
 ];
@@ -90,7 +96,8 @@ const WebinarsComp = () => {
                         </div>
                     </div>
                     <div className="p-4">
-                        <p className="text-[14px] text-gray-500 mb-1">Zoom Webinar Team | {event.date}</p>
+                        <p className="text-[14px] text-gray-500">Zoom Webinar Team | {event.date}</p>
+                        <p className="text-[14px] text-gray-500"><LocationOnIcon className='p-[4px]' /> {event.location}</p>
                         <h3 className="font-semibold text-[16px] leading-tight mb-3">{event.title}</h3>
                         <Link to="/webiners/registration" className="text-[#ffffff] border cursor-pointer border-[#006cff] bg-blue-600 text-sm px-4 py-1.5 rounded-full hover:bg-white transition-all duration-300 hover:text-blue-700">
                             {isPast ? 'Watch Now' : 'Register'}
@@ -106,17 +113,14 @@ const WebinarsComp = () => {
             <section className="bg-[#e8eefc] md:pt-10 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
                 <ScrollInView direction="left" delay={0.1}>
                     <div className="flex pt-20 md:pt-30 px-10 md:px-20 flex-col gap-5 mb-6 md:mb-0">
-                        <div className="border border-green-400 bg-green-100 text-green-800 px-4 py-2 rounded-md text-[16px] mb-6">
+{/*                         <div className="border border-green-400 bg-green-100 text-green-800 px-4 py-2 rounded-md text-[16px] mb-6">
                             We detect that you are visiting from Kenya. Would you be interested in viewing webinars from EMEA Webinars & Events?{" "}
                             <a href="#" className="text-blue-600 underline">Go to EMEA Webinars & Events</a>
-                        </div>
+                        </div> */}
                         <h2 className="text-3xl font-bold mb-4">Webinars & Events</h2>
-                        <p className="text-gray-700 mb-6">
-                            Check out our content library of live and on-demand Webinars to take a closer look at our products, features, industry trends and more!
+                        <p className="text-gray-700 mb-6 text-[16px]">
+                            Explore our comprehensive content library featuring a wide range of live and on-demand webinars. Dive deep into our products and features, stay up to date on the latest industry trends, and discover best practices, expert insights, and real-world use cases that can help you get the most out of our solutions.
                         </p>
-                        <button className="bg-[#006cff] w-90 text-white px-5 py-2 rounded-full font-medium hover:bg-blue-700">
-                            Get Started with Zoom: Live Product Demos
-                        </button>
                     </div>
                 </ScrollInView>
 
@@ -136,9 +140,9 @@ const WebinarsComp = () => {
                             <div className="p-4">
                                 <p className="text-[14px] text-gray-500 mb-1">Zoom Webinar Team | {allWebinarsData[0].date}</p>
                                 <h3 className="font-semibold text-[16px] leading-tight mb-3">{allWebinarsData[0].title}</h3>
-                                <button className="text-[#ffffff] border cursor-pointer border-[#006cff] bg-blue-600 text-sm px-4 py-1.5 rounded-full hover:bg-white transition-all duration-300 hover:text-blue-700">
+                                <Link to="/webiners/registration" className="text-[#ffffff] border cursor-pointer border-[#006cff] bg-blue-600 text-sm px-4 py-1.5 rounded-full hover:bg-white transition-all duration-300 hover:text-blue-700">
                                     Register
-                                </button>
+                                </Link>
                             </div>
                         </div>
                         <div className='w-3/4 hidden md:block h-[80vh] bg-[#041536]'></div>
