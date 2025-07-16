@@ -47,10 +47,10 @@ const HelpCenter = () => {
 
     return (
         <div className='flex overflow-hidden  justify-center'>
-            <div className="flex w-7xl flex-col md:flex-row gap-6 p-6 bg-white">
+            <div className="flex w-7xl flex-col md:flex-row gap-6 p-6 bg-white h-full">
                 {/* Left Panel: Contact Info */}
-                <ScrollInView className='w-full md:w-1/4 h-auto' direction="left" delay={0.1}>
-                    <div className="md:w-full border border-gray-300 rounded-sm p-4 shadow-sm">
+                <ScrollInView className='w-full md:w-1/4 h-full flex flex-col' direction="left" delay={0.1}>
+                    <div className="md:w-full border border-gray-200 rounded-sm p-4 shadow-sm">
                         <div className="flex items-center gap-2 mb-4 text-xl font-semibold">
                             <Email className="text-blue-600" />
                             Help Center
@@ -77,7 +77,7 @@ const HelpCenter = () => {
                 </ScrollInView>
 
                 {/* Right Panel: Webinars */}
-                <ScrollInView className='w-full md:w-3/4' direction="right" delay={0.2}>
+                <ScrollInView className='w-full md:w-3/4 h-full flex flex-col' direction="right" delay={0.2}>
                     <div className="md:w-full border border-gray-200 rounded-sm p-4 shadow-sm">
                         <h2 className="text-lg font-semibold mb-4">
                             <MovieIcon className='text-yellow-600' /> Tutorial webinars
