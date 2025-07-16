@@ -33,7 +33,7 @@ const CustomerSupportComp = () => {
                             delay={0.1 * (index + 1)}>
                             <Link 
                                 to={item.route} 
-                                className='rounded-sm border-gray-200 p-4 shadow flex flex-col gap-2'>
+                                className='rounded-sm border-gray-200 p-4 shadow flex flex-col h-full gap-2'>
                                 <h2 className='text-[18px] text-gray-700 font-semibold'>
                                     {item.title}
                                 </h2>
