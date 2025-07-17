@@ -43,7 +43,7 @@ const BackgroundVideoHero = () => {
                 <div className="flex flex-col gap-5 lg:max-w-[70%]">
                     <ScrollInView direction="left">
                         <h1 className="text-white font-bold text-[22px] md:text-[40px] lg:text-[50px]">
-                            A powerful, scalable home care platform Designed to help care providers stay ahead with flexible features that evolve with your agency.
+                            A powerful, scalable home care platform Designed to help care sheduling providers stay ahead with flexible features that evolve with your agency.
                         </h1>
                     </ScrollInView>
                     
