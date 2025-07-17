@@ -30,7 +30,7 @@ const faqData = [
     };
 
     return (
-        <section className="bg-gray-50 py-16 px-6">
+        <section className="bg-gray-50 py-16 px-6 overflow-hidden" id='questions'>
             <div className="max-w-6xl mx-auto">
                 <ScrollInView direction="bottom" delay={0.1}>
                 <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">

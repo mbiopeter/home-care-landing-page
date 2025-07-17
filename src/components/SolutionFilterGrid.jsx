@@ -6,6 +6,7 @@ import ScrollInView from './ScrollView';
 
 const data = {
     title:'Enterprise Agencies',
+    id:'enterpriseAgency',
     count:"1,000+ Clients",
     desc:'Discover how ClockInCare can unleash the full potential of your enterprise home care agency. Our customizable solutions and one-click simplicity make managing your extensive client base seamless. We prioritize flexibility to ensure you can adapt and thrive in an ever-changing industry.',
     solutions:[
@@ -21,6 +22,7 @@ const data = {
 
 const mediumData = {
     title: 'Medium to Large Agencies',
+    id:'largeAgency',
     count: '30–1,000 Clients',
     desc: 'Optimize your agency’s performance with tools built for growing home care businesses. ClockInCare combines ease of use with flexible features to improve care coordination and keep your operations running smoothly.',
     solutions: [
@@ -36,6 +38,7 @@ const mediumData = {
 
 const smallData = {
     title: 'Small Agencies',
+    id:'smallAgency',
     count: 'Up to 30 Clients',
     desc: 'Simplify operations and deliver exceptional care with intuitive tools made for small home care agencies. AxisCare lets you focus on relationships while we handle the rest.',
     solutions: [
@@ -53,7 +56,7 @@ const SolutionFilterGrid = () => {
     return (
         <section className="py-16 flex items-center w-full  flex-col gap-20 overflow-hidden">
             <Agency data={data} alignment='left'  text='text-gray-700' />
-                <Agency data={mediumData} alignment='right' text='text-white'/>
+            <Agency data={mediumData} alignment='right' text='text-white'/>
             <Agency data={smallData} alignment='left' text='text-gray-700' />
         </section>
     );
@@ -64,7 +67,7 @@ export default SolutionFilterGrid;
 
 const Agency = ({data, alignment, text}) => {
     return(
-        <div className={`overflow-hidden px-5 lg:px-30 ${alignment === 'right' && 'bg-[linear-gradient(to_bottom_right,#140536FF,#5519C4FF)]'} mx-auto `}>
+        <div id={data.id} className={`overflow-hidden px-5 lg:px-30 ${alignment === 'right' && 'bg-[linear-gradient(to_bottom_right,#140536FF,#5519C4FF)]'} mx-auto `}>
             <div className='max-w-7xl'>
                 <ScrollInView direction="top" className='pt-10' delay={0.1}>
                     <div className="text-center lg:mx-40">

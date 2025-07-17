@@ -4,7 +4,7 @@ import ScrollInView from './ScrollView';
 const BookTicketForm = () => {
     return (
         <ScrollInView direction="top" delay={0.1}>
-            <div className="max-w-7xl mx-auto p-10 bg-white shadow-md -md">
+            <div className="max-w-7xl mx-auto p-10 bg-white shadow-md -md overflow-hidden">
                 <h2 className="text-2xl font-semibold mb-1">Create a licensing support ticket</h2>
                 <p className="text-sm text-gray-600 mb-10">
                     Need assistance? Please fill out the licensing form.

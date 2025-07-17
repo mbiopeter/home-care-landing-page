@@ -8,6 +8,7 @@ import ScrollInView from "./ScrollView";
 const categories = [
     {
         title: "Operations",
+        id:'operations',
         image: operation,
         links: [
             { name: "Admin Mobile App", route: "/admin-app" },
@@ -18,6 +19,7 @@ const categories = [
     },
     {
         title: "Caregiver & Client Tools",
+        id:'caregiver',
         image: caregiver,
         links: [
             { name: "Caregiver Mobile App", route: "/caregiver-app" },
@@ -30,6 +32,7 @@ const categories = [
     },
     {
         title: "Analytics & Customization",
+        id:'analytics',
         image: analytic,
         links: [
             { name: "Business Intelligence", route: "/business-intelligence" },
@@ -57,8 +60,8 @@ const FeatureCategories = () => {
             {categories.map((cat, index) => {
                 const isOpen = expanded[index];
                 return (
-                    <ScrollInView key={index} duration={(index + 1) * 0.5} direction="bottom" distance={50}>
-                        <div className="bg-white rounded border border-gray-300 overflow-hidden shadow hover:shadow-md transition">
+                    <ScrollInView key={index}  duration={(index + 1) * 0.5} direction="bottom" distance={50}>
+                        <div className="bg-white rounded border border-gray-300 overflow-hidden shadow hover:shadow-md transition" id={cat.id}>
                             <img src={cat.image} alt={cat.title} className="w-full h-48 object-cover" />
                             <div className="p-4">
                                 <button

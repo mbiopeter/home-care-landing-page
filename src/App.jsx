@@ -4,6 +4,7 @@ import { PrimeReactProvider } from "primereact/api";
 import ArrowUpwardOutlinedIcon from "@mui/icons-material/ArrowUpwardOutlined";
 import ScrollToTopHelper from "./components/ScrollToTop";
 import CommentRoundedIcon from '@mui/icons-material/CommentRounded';
+import ScrollToHash from "./components/ScrollToHash";
 
 // Lazy-loaded core pages
 const Home = lazy(() => import("./pages/Home"));
@@ -89,6 +90,7 @@ function App() {
       <Router>
         <Suspense fallback={<Spinner />}>
           <ScrollToTopHelper />
+          <ScrollToHash />
           <Upbar visible={showUpbar} />
           <Messager />
           <Routes>

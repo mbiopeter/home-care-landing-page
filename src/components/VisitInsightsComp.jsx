@@ -4,7 +4,7 @@ import ScrollInView from './ScrollView';
 
 export const VisitInsightsComp = () => {
     return (
-        <section className="bg-white py-20 px-6 md:px-12 lg:px-24">
+        <section className="bg-white py-20 px-6 md:px-12 lg:px-24 overflow-hidden">
             <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
 
                 {/* Left: Text Content */}

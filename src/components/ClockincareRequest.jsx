@@ -3,7 +3,7 @@ import ScrollInView from './ScrollView';
 
 const ClockincareRequest = () => {
     return (
-        <div className="flex flex-col md:flex-row max-w-7xl  mx-auto p-8 gap-10">
+        <div className="flex flex-col md:flex-row max-w-7xl  mx-auto p-8 gap-10 overflow-hidden">
             
             {/* Left side */}
             <ScrollInView direction="top" delay={0.1}>

@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 
 const OurApproach = () => {
     return (
-        <section className="py-16 px-6 bg-[linear-gradient(to_bottom_right,#140536FF,#5519C4FF)] overflow-hidden">
+        <section className="py-16  px-6 bg-[linear-gradient(to_bottom_right,#140536FF,#5519C4FF)] overflow-hidden" id='ourApproach'>
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12">
                 
                 {/* Left: Content */}

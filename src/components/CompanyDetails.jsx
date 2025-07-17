@@ -11,7 +11,7 @@ import missionImg from '../assets/mission.jpg';
 import careers from '../assets/careers.jpg';
 
 export const OurCompanyBanner = () => (
-    <section className="relative bg-cover bg-center text-white pt-28 pb-32" style={{ backgroundImage: `url(${bannerBg})` }}>
+    <section className="relative bg-cover bg-center text-white pt-28 pb-32 overflow-hidden" style={{ backgroundImage: `url(${bannerBg})` }}>
         <div className="absolute inset-0 bg-black/60 z-0" />
         <div className="relative z-10 max-w-7xl mx-auto text-center pt-20">
             <ScrollInView direction="top" delay={0.1}>
@@ -25,7 +25,7 @@ export const OurCompanyBanner = () => (
 );
 
 export const OurMission = () => (
-    <section className="py-20 bg-gray-50 px-6">
+    <section className="py-20 bg-gray-50 px-6 overflow-hidden" id='mission'>
         <div className="max-w-7xl mx-auto flex flex-col-reverse md:grid md:grid-cols-2 gap-12 items-center">
             <ScrollInView direction="left" delay={0.1}>
                 <img src={missionImg} alt="Our Mission" className="rounded-xl shadow-md" />
@@ -46,7 +46,7 @@ export const OurMission = () => (
 );
 
 export const OurHistory = () => (
-    <section className="py-20 px-6">
+    <section className="py-20 px-6 overflow-hidden" id='history'>
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
             <ScrollInView direction="left" delay={0.2}>
                 <article>
@@ -67,7 +67,7 @@ export const OurHistory = () => (
 );
 
 export const OurEvolution = () => (
-    <section className="py-20 bg-gray-100 px-6">
+    <section className="py-20 bg-gray-100 px-6 overflow-hidden" id='evolution'>
         <div className="max-w-6xl mx-auto flex flex-col-reverse md:grid md:grid-cols-2 gap-12 items-center">
             <ScrollInView direction="left" delay={0.2}>
                 <img src={evolutionImg} alt="Platform Evolution" className="rounded-xl shadow-lg" />
@@ -88,7 +88,7 @@ export const OurEvolution = () => (
 );
 
 export const OurFuture = () => (
-    <section className="py-20 px-6">
+    <section className="py-20 px-6 overflow-hidden" id='future'>
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
             <ScrollInView direction="left" delay={0.2}>
                 <article>
@@ -117,7 +117,7 @@ export const OurLeaders = () => {
     ];
 
     return (
-        <section className="py-20 bg-gray-50 px-6">
+        <section className="py-20 bg-gray-50 px-6 overflow-hidden" id='leaders'>
             <div className="max-w-7xl mx-auto text-center">
                 <ScrollInView direction="top" delay={0.1}>
                     <h2 className="text-3xl font-bold mb-10">Our Leaders</h2>
@@ -143,7 +143,7 @@ export const OurLeaders = () => {
 };
 
 export const OurCareerPortal = () => (
-    <section className="py-20 px-6 overflow-hidden">
+    <section className="py-20 px-6 overflow-hidden" id='portal'>
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
             <ScrollInView direction="left" delay={0.1}>
                 <article>

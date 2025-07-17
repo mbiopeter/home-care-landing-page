@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 
 const GainControlSection = () => {
     return (
-        <section className="bg-gray-50 py-20 px-6 lg:px-0">
+        <section className="bg-gray-50 py-20 px-6 overflow-hidden lg:px-0" id='gainCongtrol'>
             <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12">
                 <ScrollInView delay={0.4} className='w-full lg:w-1/2' direction='left'>
                     <div className="w-full lg:w-1/2 flex justify-center">

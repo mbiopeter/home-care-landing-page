@@ -11,7 +11,7 @@ const CaregiverMatchDetailsCompPage = () => {
     const navigate = useNavigate();
 
     return (
-        <div className="min-h-screen bg-gray-50 py-10 px-4">
+        <div className="min-h-screen bg-gray-50 py-10 px-4 overflow-hidden">
             <div className="max-w-7xl mx-auto p-6 md:p-16">
 
                 {/* Header */}

@@ -4,7 +4,7 @@ import ScrollInView from './ScrollView';
 
 const PricingPlan = () => {
     return (
-        <div className={`max-w-7xl px-6 pt-40 mx-auto `}>
+        <div className={`max-w-7xl px-6 pt-40 mx-auto overflow-hidden`} id='software'>
             <ScrollInView direction="top" delay={0.2}>
                 <div className="text-center pb-10  lg:mx-40">
                     <p className="text-blue-700 text-[16px] text-lg leading-relaxed">Software Plans</p>

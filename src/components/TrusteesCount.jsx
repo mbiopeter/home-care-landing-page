@@ -9,7 +9,7 @@ const stats = [
 
 const TrusteesCount = () => {
     return (
-        <section className="bg-white overflow-hidden py-16 px-6">
+        <section className="bg-white overflow-hidden py-16 px-6" id='agenciesTrustees'>
             <div className="max-w-7xl mx-auto text-center">
             <ScrollInView direction="bottom" delay={0.1}>
                     <div className="text-center mb-10">

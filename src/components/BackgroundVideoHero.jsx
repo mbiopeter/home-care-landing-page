@@ -37,7 +37,7 @@ const BackgroundVideoHero = () => {
     }, []);
 
     return (
-        <div className="relative w-full h-[80vh] lg:h-[100vh]">
+        <div className="relative w-full h-[80vh] lg:h-[100vh] ">
             <video className="absolute top-0 left-0 w-full h-full object-cover" src={video} autoPlay loop muted playsInline />
             <div className="absolute lg:pt-5 top-0 z-1 pr-5 pl-5 md:pl-10 lg:pl-20 lg:pr-0 inset-0  bg-[linear-gradient(to_bottom_right,#1B0352E8,#E7FFF656)]  flex justify-between items-center">
                 <div className="flex flex-col gap-5 lg:max-w-[70%]">

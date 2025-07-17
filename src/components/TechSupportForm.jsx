@@ -4,7 +4,7 @@ import ScrollInView from './ScrollView';
 const TechSupportForm = () => {
     return (
         <ScrollInView direction="top" delay={0.1}>
-            <div className="max-w-7xl mx-auto p-10 text-sm text-gray-800">
+            <div className="max-w-7xl mx-auto p-10 text-sm text-gray-800 overflow-hidden">
                 <h2 className="text-2xl font-semibold mb-6">Technical Support Form</h2>
                 <form className="space-y-6 text-[16px] text-gray-700">
 

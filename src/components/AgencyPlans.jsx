@@ -37,7 +37,7 @@ const agencyPlans = [
 
 const AgencyPlans = () => {
     return (
-        <section className="bg-gray-50 py-16 px-6 overflow-hidden">
+        <section className="bg-gray-50 py-16 px-6 overflow-hidden" id='agency'>
             <div className="max-w-6xl mx-auto">
                 <ScrollInView direction="bottom" delay={0.1}>
                     <div className="text-center mb-12">

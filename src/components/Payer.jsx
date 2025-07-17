@@ -7,6 +7,7 @@ import ScrollInView from './ScrollView';
 
 const medicaidData = {
     title: 'For Medicaid Payers',
+    id:'medicaid',
     subtitle: 'Get Paid Faster and More Accurately',
     desc: 'Medicaid billing doesn’t have to be complicated. AxisCare’s home care billing software gives you the ability to easily bill Medicaid. Simply batch your visits and send them to your payers for reimbursement with the click of a button.',
     items: [
@@ -22,7 +23,8 @@ const medicaidData = {
 };
 
 const vaData = {
-    title: 'Full-Service Medicaid Billing)',
+    title: 'Full-Service Medicaid Billing',
+    id:'veteran',
     subtitle: 'Full‑Service VA Billing & Advanced Funding',
     desc: 'If you’re looking for a simple, reliable solution for processing Medicaid claims, our team of experts can create and submit claims to the required portals, streamlining your billing process. From submissions to appeals, we will simplify a complicated system and take care of all the details to process clean Medicaid claims.',
     img: family,
@@ -31,6 +33,7 @@ const vaData = {
 
 const privatePayData = {
     title: 'Veterans Affairs',
+    id:'private',
     subtitle: 'Full-Service VA Billing for Home Care Agencies',
     desc: 'Let our team complete all your VA Billing needs, from setting up your clients’ billing tabs correctly to submissions and appeals. We take care of all the details to submit clean claims that will be paid every time.',
     items: [
@@ -44,6 +47,7 @@ const privatePayData = {
 
 const ltciData = {
     title: 'Private Pay',
+    id:'lctci',
     subtitle: 'Effortless Billing for You and Your Clients',
     desc: 'Invoice, process payments, and allow your clients to manage and access their payment information with ease.',
     items: [
@@ -88,7 +92,7 @@ const LeftPayerContainer = ({ data, alignment, bg, text }) => {
     }, [data]);
 
     return (
-        <div className="w-full h-auto">
+        <div className="w-full h-auto" id={data.id}>
             <div className="flex flex-col lg:grid lg:grid-cols-2 grid-cols-1 h-auto">
 
                 {/* Text Column - on the left */}
@@ -139,7 +143,7 @@ const LeftPayerContainer = ({ data, alignment, bg, text }) => {
 
 const RightPayerContainer = ({ data, alignment, bg, text }) => {
     return (
-        <div className="w-full h-auto">
+        <div className="w-full h-auto" id={data.id}>
             <div className="flex flex-col-reverse lg:grid lg:grid-cols-2">
                 <div className="flex items-center justify-center bg-gray-50 border-t">
                     <ScrollInView direction="left" delay={data.delay + 0.2}>

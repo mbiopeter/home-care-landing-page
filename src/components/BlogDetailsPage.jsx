@@ -138,7 +138,7 @@ const BlogDetailsComp = () => {
     };
 
     return (
-        <div className="bg-gray-50 min-h-screen px-6 py-10">
+        <div className="bg-gray-50 min-h-screen px-6 py-10 overflow-hidden">
             <div className="max-w-6xl mx-auto">
 
                 {/* Filters */}

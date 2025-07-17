@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 
 const WebinersRegistration = () => {
     return (
-        <div className="text-gray-700 w-full font-sans">
+        <div className="text-gray-700 w-full font-sans overflow-hidden">
             <section className="bg-[#e8eefc] pt-35 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
                 {/* Left Side Content */}
                 <div className="flex flex-col justify-center px-10 md:px-20 gap-4">

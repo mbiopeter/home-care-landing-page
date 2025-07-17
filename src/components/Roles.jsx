@@ -12,6 +12,7 @@ import ScrollInView from './ScrollView';
 
 const executiveData = {
     title:'For Executives',
+    id:'executive',
     subtitle:'Designed Specifically for Enterprise Agencies',
     desc:'ClockInCare’s home care software solution is designed specifically for agency executives looking for a robust home care operating system that can be configured to your evolving needs and allow you to streamline operations and scale your business while keeping you and your team focused on what matters most – providing even better care.',
     items:[
@@ -28,6 +29,7 @@ const executiveData = {
 }
 const mamangerData = {
     title: 'For Office Managers',
+    id:'manager',
     subtitle: 'One Easy-to-Use Platform',
     desc: `ClockInCare’s all-encompassing home care software solution enables you to easily recruit and retain caregivers, manage your operations, and streamline your agency’s back-office and point-of-care operations within one site.`,
     items: [
@@ -45,6 +47,7 @@ const mamangerData = {
 
 const schedulerData = {
     title: 'For Schedulers',
+    id:'scheduler',
     subtitle: 'Schedule Faster & With Fewer Errors',
     desc: `With fewer clicks and a streamlined interface, you’ll be able to schedule your staff efficiently and accurately with ClockInCare’s caregiver scheduling software allowing you to focus on other tasks and responsibilities.`,
     items: [
@@ -59,6 +62,7 @@ const schedulerData = {
 
 const billingData = {
     title: 'For Billing',
+    id:'billing',
     subtitle: 'Remain Cash Flow Healthy',
     desc: `From Private Pay to third-party billing, ClockInCare’s home health billing software ensures hassle-free billing for you and your clients.`,
     items: [
@@ -73,6 +77,7 @@ const billingData = {
 
 const salesMarketingData = {
     title: 'For Sales & Marketing',
+    id:'sales',
     subtitle: 'Generate New Business & Manage Your Marketing Efforts With Ease',
     desc: `Convert leads faster and track the success of your campaigns, giving you the power to scale and grow your client base.`,
     items: [
@@ -87,6 +92,7 @@ const salesMarketingData = {
 
 const clientFamilyData = {
     title: 'For Clients + Families',
+    id:'clients',
     subtitle: 'Transparency for Your Clients & Their Loved Ones',
     desc: `ClockInCare’s Client + Family Portal allows for transparency between the caregiver, agency, and the client’s family. Through the portal, clients can:`,
     items: [
@@ -126,7 +132,7 @@ const LeftRoleContainer = ({ data, alignment, bg, text }) => {
     }, [data]);
 
     return (
-        <div className="w-full">
+        <div className="w-full overflow-hidden" id={data.id}>
             <div className="grid grid-cols-1 lg:grid-cols-2">
                 {/* Left - Text Column */}
                 <div
@@ -184,7 +190,7 @@ const LeftRoleContainer = ({ data, alignment, bg, text }) => {
 
 const RightRoleContainer = ({ data, alignment, bg, text }) => {
     return (
-        <div className="w-full h-auto ">
+        <div className="w-full h-auto " id={data.id}>
             <div className={`flex flex-col-reverse lg:grid lg:grid-cols-2 grid-cols-1 h-auto`}>
 
                 {/* Image Column */}

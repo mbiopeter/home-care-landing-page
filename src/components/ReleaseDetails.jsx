@@ -4,7 +4,7 @@ import ScrollInView from './ScrollView';
 const ReleaseDetails = () => {
     return (
         <ScrollInView direction="top" delay={0.1}>
-            <div className="bg-white px-6 py-16 max-w-7xl mx-auto text-gray-800 leading-relaxed">
+            <div className="bg-white overflow-hidden px-6 py-16 max-w-7xl mx-auto text-gray-800 leading-relaxed">
                 <p className="text-sm font-semibold text-gray-500 uppercase mb-2">
                     ClockInCare™ Home Care Software
                 </p>

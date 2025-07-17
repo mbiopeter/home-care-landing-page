@@ -6,7 +6,7 @@ import ScrollInView from './ScrollView';
 const LicensingComp = () => {
     return (
         <ScrollInView direction="top" delay={0.1}>
-            <div className="max-w-7xl mx-auto p-10 text-sm text-gray-700">
+            <div className="max-w-7xl mx-auto p-10 text-sm text-gray-700 overflow-hidden">
                 <h2 className="text-2xl font-semibold mb-6">Licensing Support Center</h2>
 
                 <p className="mb-4 text-[16px] text-gray-700">

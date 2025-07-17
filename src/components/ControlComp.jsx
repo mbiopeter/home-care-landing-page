@@ -112,7 +112,7 @@ export default ControlComp
 
 const LeftToolContainer = ({ data, alignment, bg, text }) => {
     return (
-        <div className="w-full">
+        <div className="w-full overflow-hidden">
             <div className={`grid grid-cols-1 lg:grid-cols-2`}>
                 {/* Text Column */}
                 <div className={` h-auto flex flex-col gap-5 overflow-hidden p-6  ${bg}`}>

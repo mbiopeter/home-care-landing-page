@@ -1,0 +1,62 @@
+.glow-on-hover {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+    height: 50px;
+    border: none;
+    outline: none;
+    color: #fff;
+    background: #05064e;
+    cursor: pointer;
+    border-radius: 3px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 50px;
+    text-decoration: none;
+    z-index: 0;
+}
+
+.glow-on-hover::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    background: linear-gradient(45deg,
+            #ff0000, #ff7300, #fffb00,
+            #48ff00, #00ffd5, #002bff,
+            #7a00ff, #ff00c8, #ff0000);
+    background-size: 400%;
+    z-index: -2;
+    filter: blur(10px);
+    border-radius: 3px;
+    animation: glowing 20s linear infinite;
+    opacity: 1;
+}
+
+.glow-on-hover::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #05064e;
+    z-index: -1;
+    border-radius: 3px;
+}
+
+@keyframes glowing {
+    0% {
+        background-position: 0 0;
+    }
+
+    50% {
+        background-position: 400% 0;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
+}

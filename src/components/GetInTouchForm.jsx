@@ -35,7 +35,7 @@ const GetInTouchForm = () => {
     };
 
     return (
-        <section className="bg-white py-20 px-6">
+        <section className="bg-white py-20 px-6 overflow-hidden" id='getStarted'>
             <div className="max-w-4xl mx-auto">
                 <ScrollInView direction="bottom" delay={0.1}>
                     <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">
