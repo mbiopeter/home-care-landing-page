@@ -55,6 +55,8 @@ const CustomerTestimonials = () => {
     const [animationDirection, setAnimationDirection] = useState('bottom');
     const direction = useRef('right');
 
+    const maxIndex = testimonials.length - visibleCount;
+
     useEffect(() => {
         const handleResize = () => {
             const count = getVisibleCount();
@@ -65,8 +67,6 @@ const CustomerTestimonials = () => {
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
     }, []);
-
-    const maxIndex = testimonials.length - visibleCount;
 
     const handlePrev = () => {
         if (currentIndex > 0) {
@@ -83,8 +83,23 @@ const CustomerTestimonials = () => {
             direction.current = 'right';
             setPrevIndex(currentIndex);
             setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
+        } else {
+            // Loop back to start
+            setAnimationDirection('right');
+            direction.current = 'right';
+            setPrevIndex(currentIndex);
+            setCurrentIndex(0);
         }
     };
+
+    //Auto-scroll every 5 seconds
+    useEffect(() => {
+        const interval = setInterval(() => {
+            handleNext();
+        }, 5000);
+
+        return () => clearInterval(interval);
+    }, [currentIndex, visibleCount]);
 
     const visibleTestimonials = testimonials.slice(currentIndex, currentIndex + visibleCount);
     const prevVisible = testimonials.slice(prevIndex, prevIndex + visibleCount);
@@ -116,8 +131,7 @@ const CustomerTestimonials = () => {
                 <div className="absolute top-1/2 -translate-y-1/2 right-3 md:right-10 z-10">
                     <button
                         onClick={handleNext}
-                        disabled={currentIndex >= maxIndex}
-                        className="bg-white border border-gray-500 shadow-md p-2 rounded-full hover:bg-gray-100 transition disabled:opacity-40"
+                        className="bg-white border border-gray-500 shadow-md p-2 rounded-full hover:bg-gray-100 transition"
                         aria-label="Next testimonials">
                         <ArrowForwardIos fontSize="small" />
                     </button>

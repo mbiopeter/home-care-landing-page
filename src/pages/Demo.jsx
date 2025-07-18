@@ -2,6 +2,7 @@ import React from 'react'
 
 import GetInTouchForm from '../components/GetInTouchForm'
 import { DemoScheduleBanner } from '../components/DemoBanner'
+import CustomerTestimonials from '../components/CustomerTestimonials'
 
 
 const Demo = () => {
@@ -9,6 +10,7 @@ const Demo = () => {
         <div >
             <DemoScheduleBanner />
             <GetInTouchForm />
+            <CustomerTestimonials />
         </div>
     )
 }

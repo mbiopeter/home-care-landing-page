@@ -5,6 +5,7 @@ import ArrowUpwardOutlinedIcon from "@mui/icons-material/ArrowUpwardOutlined";
 import ScrollToTopHelper from "./components/ScrollToTop";
 import CommentRoundedIcon from '@mui/icons-material/CommentRounded';
 import ScrollToHash from "./components/ScrollToHash";
+import CallIcon from '@mui/icons-material/Call';
 
 // Lazy-loaded core pages
 const Home = lazy(() => import("./pages/Home"));
@@ -45,9 +46,27 @@ const CustomerSupport= lazy(() => import("./pages/CustomerSupport"));
 const Licensing = lazy(() => import("./pages/Licensing"));
 const TechSupport = lazy(() => import("./pages/TechSupport"));
 const Software = lazy(() => import("./pages/Software"));
+const PressReleases = lazy(() => import("./pages/PressReleases"));
 const Blogs = lazy(() => import("./pages/Blogs"));
+const Career = lazy(() => import("./pages/Career"));
+const Contact = lazy(() => import("./pages/Contact"));
 const Upbar = lazy(() => import("./components/Upbar"));
 const Footer = lazy(() => import("./components/Footer"));
+
+
+const SupportFloatingButton = () => {
+    return (
+        <div className="fixed rotate-90 top-1/2 -right-21 transform -translate-y-1/2 z-50">
+            <a
+                href="tel:+18001234567"
+                className="flex items-center space-x-2 bg-green-600 hover:bg-white hover:text-black text-white font-semibold py-2 px-4 rounded-sm shadow-lg transition duration-300">
+                <CallIcon />
+                <span className="hidden md:inline">+1 (800) 123-4567</span>
+            </a>
+        </div>
+    );
+};
+
 
 // Spinner fallback
 const Spinner = () => (
@@ -56,15 +75,7 @@ const Spinner = () => (
   </div>
 );
 
-// Scroll-to-top message component
-const Messager = () => (
-  <div className="hidden fixed z-10 bottom-20 right-27">
-    <div className="w-20 h-20 bg-red-500 flex text-white items-center justify-center cursor-pointer">
-      peter
-      <CommentRoundedIcon className="text-white" />
-    </div>
-  </div>
-);
+
 
 function App() {
   const [showUpbar, setShowUpbar] = useState(true);
@@ -89,10 +100,9 @@ function App() {
     <PrimeReactProvider>
       <Router>
         <Suspense fallback={<Spinner />}>
-          <ScrollToTopHelper />
           <ScrollToHash />
           <Upbar visible={showUpbar} />
-          <Messager />
+          <SupportFloatingButton />
           <Routes>
             {/* Main routes */}
             <Route path="/" element={<Home />} />
@@ -135,6 +145,9 @@ function App() {
             <Route path="/customer-support/licensing" element={<Licensing />} />
             <Route path="/customer-support/tech" element={<TechSupport />} />
             <Route path="/customer-support/Software-release" element={<Software />} />
+            <Route path="/press-release" element={<PressReleases />} />
+            <Route path="/careers" element={<Career />} />
+            <Route path="/contact" element={<Contact />} />
           </Routes>
           <Footer />
         </Suspense>

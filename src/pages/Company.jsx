@@ -1,5 +1,5 @@
 import React from 'react'
-import { OurCareerPortal, OurCompanyBanner, OurEvolution, OurFuture, OurHistory, OurLeaders, OurMission } from '../components/CompanyDetails'
+import { OurCompanyBanner, OurEvolution, OurFuture, OurHistory, OurLeaders, OurMission } from '../components/CompanyDetails'
 
 const Company = () => {
     return (
@@ -10,7 +10,6 @@ const Company = () => {
             <OurEvolution />
             <OurFuture />
             <OurLeaders />
-            <OurCareerPortal />
         </div>
     )
 }

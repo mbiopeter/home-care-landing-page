@@ -11,12 +11,12 @@ const data = [
     },
     {
         title: 'Technical support',
-        info: 'SAFI™ end users benefit from an outstanding technical support carried by the most dedicated team of senior professional engineers.',
+        info: 'ClcokInCare™ end users benefit from an outstanding technical support carried by the most dedicated team of senior professional engineers.',
         route: '/customer-support/tech'
     },
     {
         title: 'Latest software release',
-        info: `At SAFI, we're dedicated to providing fully integrated, innovative, and reliable technologies to enhance productivity for our end-users. Active subscribers get access to all new releases.`,
+        info: `At ClcokInCare, we're dedicated to providing fully integrated, innovative, and reliable technologies to enhance productivity for our end-users. Active subscribers get access to all new releases.`,
         route: '/customer-support/Software-release'
     },
 ];

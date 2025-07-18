@@ -90,16 +90,39 @@ const upbarData = {
     ],
     'Featutes': [
         {
-            title: "perations",
-            route: "/features#operations"
+            title: "Operations",
+            desc: [
+                { desc: "Admin Mobile App", route: "/admin-app" },
+                { desc: "Billing", route: "/billing" },
+                { desc: "Payment Processing", route: "/payment" },
+                { desc: "Scheduling", route: "/scheduling" },
+
+            ],
+            route: "/features"
         },
         {
-            title: "Caregiver & Client tools",
-            route: "/features#caregiver"
+            title: "Caregiver & Client Tools",
+            desc: [
+                { desc: "Caregiver Mobile App", route: "/caregiver-app" },
+                { desc: "Caregiver Satisfaction Survey", route: "/caregiver-survey" },
+                { desc: "Client + Family Portals", route: "/client-family" },
+                { desc: "Electronic Visit Verification", route: "/evv" },
+                { desc: "Hospitalizations", route: "/hospitalization" },
+                { desc: " Medication Reminders", route: "/medical" },
+            ],
+            route: "/features"
         },
         {
-            title: "Analytic & Customizable",
-            route: "/features#analytics"
+            title: "Analytics & Customization",
+            desc: [
+                { desc: "Business Intelligence", route: "/business-intelligence" },
+                { desc: "Custom Forms", route: "/custom-forms" },
+                { desc: "Custom Reporting", route: "/custom-reporting" },
+                { desc: "Marketing", route: "/marketing" },
+                { desc: "Visit Insights", route: "/visits" },
+                { desc: "Two-Way Chat", route: "/chart" },
+            ],
+            route: "/features"
         },
     ],
     'Pricing':[
@@ -154,7 +177,7 @@ const upbarData = {
             route: "/resources/brands"
         }
     ],
-    'Company': [
+    'Company':  [
         {
             title: "About Us",
             desc: [
@@ -163,10 +186,28 @@ const upbarData = {
                 { desc: "Our Evolution", route: "/company#evolution" },
                 { desc: "Our Future", route: "/company#future" },
                 { desc: "Our Leaders", route: "/company#leaders" },
-                { desc: "Career Portal", route: "/company#portal" },
             ],
             route: "/company"
-        }
+        },
+        {
+            title: "Press Releases",
+            route: "/press-release"
+        },
+        {
+            title: "Careers",
+            desc: [
+                { desc: "What Is ClockInCare?", route: "/careers#whatIsClockInCare" },
+                { desc: "Core Values", route: "/careers#values" },
+                { desc: "ClockInCare Benefits", route: "/careers#benefits" },
+                { desc: "Customer Testimonials", route: "/careers#testimonials" },
+                { desc: "Career Portal", route: "/careers#portal" },
+            ],
+            route: "/careers"
+        },
+        {
+            title: "Contact Us",
+            route: "/contact"
+        },
     ]
 };
 
@@ -233,6 +274,8 @@ const Upbar = ({ visible }) => {
                 return <WhyClockInCare />;
             case 'Solutions':
                 return <Solutions />;
+            case 'Featutes':
+                return <Features />;
             case 'Products & Services':
                 return <Services />;
             case 'Pricing':
@@ -289,8 +332,7 @@ const Upbar = ({ visible }) => {
                                             setSearchTerm('');
                                             setSearchResults([]);
                                         }}
-                                        className='block px-4 py-2 hover:bg-gray-100 text-gray-700 text-[15px]'
-                                    >
+                                        className='block px-4 py-2 hover:bg-gray-100 text-gray-700 text-[15px]'>
                                         {result.label}
                                     </Link>
                                 ))}
@@ -323,7 +365,7 @@ const Upbar = ({ visible }) => {
             {/* Main Navigation */}
             <div className="hidden sticky top-0 left-0 lg:flex justify-between items-center px-6 h-15 border-t border-gray-400 text-sm z-10">
                 <Link to='/' className="text-2xl font-bold text-gray-800">
-                    Clockincare<span className="text-blue-600">®</span>
+                    ClockInCare<span className="text-blue-600">®</span>
                 </Link>
                 <div className="flex text-[16px] h-full space-x-6 text-gray-700">
                     {menuItems.map((item, index) => (
@@ -334,7 +376,7 @@ const Upbar = ({ visible }) => {
                             onMouseLeave={() => setActiveMenu(null)}
                         >
                             <Link to={item.route}>{item.title}</Link>
-                            {item.title !== 'Resources' && item.title !== 'Featutes' && (
+                            {item.title !== 'Resources'  && (
                                 <KeyboardArrowDownIcon sx={{ fontSize: 18 }} />
                             )}
                         </div>
@@ -461,10 +503,6 @@ const WhyClockInCare = () => {
                     <div className='w-full flex justify-end '>
                         <span className='text-[16px] text-gray-700'>Maximize the power of your EHR with integrated third-party solutions. See how integration can drive efficiency.</span>
                     </div>
-                    <div className='flex flex-row items-cente gap-2'>
-                        <Link to='/more' className='text-[16px] text-blue-500 cursor-pointer hover:underline'>Learn More</Link>
-                        <ArrowForwardIosIcon className='mt-1 text-blue-500' sx={{ fontSize: 16 }} />
-                    </div>
                 </div>
             </div>
         </div>
@@ -561,9 +599,106 @@ const Solutions = () => {
                     <div className='w-full flex justify-end '>
                         <span className='text-[16px] text-gray-700'>Maximize the power of your EHR with integrated third-party solutions. See how integration can drive efficiency.</span>
                     </div>
-                    <div className='flex flex-row items-cente gap-2'>
-                        <Link to='/more' className='text-[16px] text-blue-500 cursor-pointer hover:underline'>Learn More</Link>
-                        <ArrowForwardIosIcon className='mt-1 text-blue-500' sx={{ fontSize: 16 }} />
+                </div>
+            </div>
+        </div>
+    )
+}
+
+const Features = () => {
+    const features = [
+        {
+            title: "Operations",
+            desc: [
+                { desc: "Admin Mobile App", route: "/admin-app" },
+                { desc: "Billing", route: "/billing" },
+                { desc: "Payment Processing", route: "/payment" },
+                { desc: "Scheduling", route: "/scheduling" },
+
+            ],
+            route: "/features"
+        },
+        {
+            title: "Caregiver & Client Tools",
+            desc: [
+                { desc: "Caregiver Mobile App", route: "/caregiver-app" },
+                { desc: "Caregiver Satisfaction Survey", route: "/caregiver-survey" },
+                { desc: "Client + Family Portals", route: "/client-family" },
+                { desc: "Electronic Visit Verification", route: "/evv" },
+                { desc: "Hospitalizations", route: "/hospitalization" },
+                { desc: " Medication Reminders", route: "/medical" },
+            ],
+            route: "/features"
+        },
+        {
+            title: "Analytics & Customization",
+            desc: [
+                { desc: "Business Intelligence", route: "/business-intelligence" },
+                { desc: "Custom Forms", route: "/custom-forms" },
+                { desc: "Custom Reporting", route: "/custom-reporting" },
+                { desc: "Marketing", route: "/marketing" },
+                { desc: "Visit Insights", route: "/visits" },
+                { desc: "Two-Way Chat", route: "/chart" },
+            ],
+            route: "/features"
+        },
+    ];
+
+    const [activeFeatures, setActiveFeatures] = useState({
+        title: "Operations",
+        desc: [
+            { desc: "Admin Mobile App", route: "/admin-app" },
+            { desc: "Billing", route: "/billing" },
+            { desc: "Payment Processing", route: "/payment" },
+            { desc: "Scheduling", route: "/scheduling" },
+
+        ],
+        route: "/features"
+    })
+
+    return (
+        <div className='w-full max-h-[80vh] py-7 gap-5 px-15 flex flex-row'>
+            <div className='border-r w-1/4 flex flex-col gap-1 border-r-gray-500'>
+                <div className='pb-4'>
+                    <span className='gray-700 text-[14px] text-gray-700'>Features</span>
+                </div>
+                {features.map((item, index) => (
+                    <div
+                        onMouseEnter={() => setActiveFeatures(item)}
+                        key={index} className="flex flex-row items-center gap-2">
+                        <Link to={item.route} className="group relative text-[15px] text-gray-700 hover:text-blue-600 hover:tracking-wider cursor-pointer transition-all duration-200">
+                            {item.title}
+                            {item.desc && (<span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-blue-400 group-hover:w-full transition-all duration-300 ease-in-out" />)}
+                        </Link>
+                        {item.desc && (
+                            <ArrowForwardIosIcon className="text-gray-700 group-hover:text-blue-600" sx={{ fontSize: 13, marginTop: '2px' }} />)}
+                    </div>
+                ))}
+
+            </div>
+
+            <div className='w-1/2'>
+                {Array.isArray(activeFeatures.desc) && <div className='flex flex-col max-h-[40vh] flex-wrap gap-3'>
+                    <div className='pb-4'>
+                        <span className='gray-700 text-[14px] text-gray-700'>{activeFeatures.title}</span>
+                    </div>
+                    {activeFeatures.desc.map((item, index) => (
+                        <div className='max-w-1/2'>
+                            <Link to={item.route} className='text-[16px] text-gray-700 hover:underline'>{item.desc}</Link>
+                        </div>
+
+                    ))}
+                </div>}
+            </div>
+
+            <div className='w-1/5 flex flex-col gap-4 justify-end h-full'>
+                <div className='w-[80%] flex flex-col gap-3 ml-10'>
+                    <span className='text-gray-700 flex justify-end'>ClockInCare Marketplace</span>
+                    <div className='w-full overflow-hidden rounded-sm flex justify-end'>
+                        <img src={homecare1} className='object-cover ' />
+                    </div>
+                    <div className='w-full flex justify-end '>
+                        <span className='text-[16px] text-gray-700'>Maximize the power of your EHR with integrated third-party Featuress. See how integration can drive efficiency.</span>
                     </div>
                 </div>
             </div>
@@ -832,10 +967,28 @@ const Company = () => {
                 { desc: "Our Evolution", route: "/company#evolution" },
                 { desc: "Our Future", route: "/company#future" },
                 { desc: "Our Leaders", route: "/company#leaders" },
-                { desc: "Career Portal", route: "/company#portal" },
             ],
             route: "/company"
-        }
+        },
+        {
+            title: "Press Releases",
+            route: "/press-release"
+        },
+        {
+            title: "Careers",
+            desc: [
+                { desc: "What Is ClockInCare?", route: "/careers#whatIsClockInCare" },
+                { desc: "Core Values", route: "/careers#values" },
+                { desc: "ClockInCare Benefits", route: "/careers#benefits" },
+                { desc: "Customer Testimonials", route: "/careers#testimonials" },
+                { desc: "Career Portal", route: "/careers#portal" },
+            ],
+            route: "/careers"
+        },
+        {
+            title: "Contact Us",
+            route: "/contact"
+        },
     ];
 
     const [activeCompanySection, setActiveCompanySection] = useState({

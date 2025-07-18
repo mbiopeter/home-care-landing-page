@@ -4,12 +4,20 @@ import operation from "../assets/operationfeatures.jpg";
 import caregiver from "../assets/caregiverfeatures.jpg";
 import analytic from "../assets/analyticfeatures.jpg";
 import ScrollInView from "./ScrollView";
+import ControlPointIcon from '@mui/icons-material/ControlPoint';
+import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
+
+import DeveloperModeIcon from '@mui/icons-material/DeveloperMode';
+import AirlineSeatReclineNormalIcon from '@mui/icons-material/AirlineSeatReclineNormal';
+import AssessmentIcon from '@mui/icons-material/Assessment';
 
 const categories = [
     {
         title: "Operations",
-        id:'operations',
+        desc: "Streamline administrative workflows with powerful tools for billing, scheduling, and payment processing. Improve efficiency across your agency's core operations.",
+        id: 'operations',
         image: operation,
+        icon: <DeveloperModeIcon className="text-white" fontSize="large" />,
         links: [
             { name: "Admin Mobile App", route: "/admin-app" },
             { name: "Billing", route: "/billing" },
@@ -19,8 +27,10 @@ const categories = [
     },
     {
         title: "Caregiver & Client Tools",
-        id:'caregiver',
+        desc: "Empower caregivers and enhance client experiences with mobile tools, satisfaction surveys, secure portals, and visit verification technologies.",
+        id: 'caregiver',
         image: caregiver,
+        icon: <AirlineSeatReclineNormalIcon className="text-white" fontSize="large" />,
         links: [
             { name: "Caregiver Mobile App", route: "/caregiver-app" },
             { name: "Caregiver Satisfaction Survey", route: "/caregiver-survey" },
@@ -32,8 +42,10 @@ const categories = [
     },
     {
         title: "Analytics & Customization",
-        id:'analytics',
+        desc: "Make smarter decisions with real-time business insights and tailored reporting tools. Customize forms and communication features to fit your unique agency needs.",
+        id: 'analytics',
         image: analytic,
+        icon: <AssessmentIcon className="text-white" fontSize="large" />,
         links: [
             { name: "Business Intelligence", route: "/business-intelligence" },
             { name: "Custom Forms", route: "/custom-forms" },
@@ -62,13 +74,23 @@ const FeatureCategories = () => {
                 return (
                     <ScrollInView key={index}  duration={(index + 1) * 0.5} direction="bottom" distance={50}>
                         <div className="bg-white rounded border border-gray-300 overflow-hidden shadow hover:shadow-md transition" id={cat.id}>
-                            <img src={cat.image} alt={cat.title} className="w-full h-48 object-cover" />
+                            <div className="w-full h-65 relative">
+                                <img src={cat.image} alt={cat.title} className="w-full h-65 object-cover" />
+                                <div className="absolute flex items-center justify-center gap-4 flex-col p-5 text-white top-0 left-0 w-full h-full bg-[linear-gradient(to_bottom_right,#5519C480,#140536FF)]">
+                                    <span className="font-bold text-[22px]">{cat.title}</span>
+                                    <div>
+                                        {cat.icon}
+                                    </div>
+                                    <span className="text-center">{cat.desc}</span>
+                                </div>
+                            </div>
+                            
                             <div className="p-4">
                                 <button
                                     onClick={() => toggleExpand(index)}
                                     className={`w-full flex justify-between items-center px-4 py-3 border border-gray-300 rounded text-left font-semibold text-white hover:bg-blue-900-100 transition ${isOpen ? "bg-blue-500" : "bg-blue-700"}`}>
-                                    <span>{cat.title}</span>
-                                    <span className="text-xl font-bold">{isOpen ? "-" : "+"}</span>
+                                    <span>View all features</span>
+                                    <span className="text-xl font-bold">{isOpen ? <RemoveCircleOutlineIcon/> : <ControlPointIcon/>}</span>
                                 </button>
 
                                 <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-96 opacity-100 mt-3" : "max-h-0 opacity-0"}`}>
