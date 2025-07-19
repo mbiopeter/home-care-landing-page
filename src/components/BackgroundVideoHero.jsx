@@ -9,21 +9,24 @@ import banner from '../assets/banner.png';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import ScrollInView from "./ScrollView";
 import { Link } from "react-router-dom";
+import CallIcon from '@mui/icons-material/Call';
 
-
-const useIsMobile = () => {
-    const [isMobile, setIsMobile] = useState(false);
-    useEffect(() => {
-        const updateSize = () => {
-            setIsMobile(window.innerWidth < 768);
-        };
-        updateSize(); // set on mount
-        window.addEventListener('resize', updateSize);
-        return () => window.removeEventListener('resize', updateSize);
-    }, []);
-
-    return isMobile;
+const SupportFloatingButton = () => {
+    return (
+        <div className="flex md:hidden w-full justify-end">
+            <button className="w-60 flex justify-center">
+                <a
+                    href="tel:+18001234567"
+                    className="flex items-center space-x-2 bg-green-600 hover:bg-white hover:text-black text-white font-semibold py-2 px-4 rounded-sm shadow-lg transition duration-300">
+                    <CallIcon />
+                    <span className="inline">+1 (800) 123-4567</span>
+                </a>
+            </button>
+        </div>
+    );
 };
+
+
 
 const BackgroundVideoHero = () => {
         
@@ -41,6 +44,7 @@ const BackgroundVideoHero = () => {
             <video className="absolute top-0 left-0 w-full h-full object-cover" src={video} autoPlay loop muted playsInline />
             <div className="absolute lg:pt-5 top-0 z-1 pr-5 pl-5 md:pl-10 lg:pl-20 lg:pr-0 inset-0  bg-[linear-gradient(to_bottom_right,#1B0352E8,#E7FFF656)]  flex justify-between items-center">
                 <div className="flex flex-col gap-5 lg:max-w-[70%]">
+                    <SupportFloatingButton />
                     <ScrollInView direction="left">
                         <h1 className="text-white font-bold text-[22px] md:text-[40px] lg:text-[50px]">
                             A powerful, scalable home care platform Designed to help care sheduling providers stay ahead with flexible features that evolve with your agency.
@@ -49,7 +53,7 @@ const BackgroundVideoHero = () => {
                     
                     <div className="flex flex-row gap-2 md:gap-5">
                         <ScrollInView direction="bottom" delay={0.2}>
-                            <Link to='/demo' className="flex text-[12px] md:text-[16px] px-2 flex-row text-nowrap gap-2 py-2 md:py-3 md:px-5 cursor-pointer text-white rounded-full shadow-lg bg-[#031539] items-center">
+                            <Link to='/demo#getStarted' className="flex text-[12px] md:text-[16px] px-2 flex-row text-nowrap gap-2 py-2 md:py-3 md:px-5 cursor-pointer text-white rounded-full shadow-lg bg-[#031539] items-center">
                                 Schedule a demo
                                 <ArrowForwardIcon />
                             </Link>

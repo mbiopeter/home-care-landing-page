@@ -76,7 +76,7 @@ const GetInTouchForm = () => {
                                         required
                                         value={form.firstName}
                                         onChange={handleChange}
-                                        className="w-full border border-gray-300 rounded-lg px-4 py-2"/>
+                                        className="w-full border outline-blue-700 border-gray-300 rounded-lg px-4 py-2"/>
                                 </div>
                                 <div>
                                     <label className="block font-medium text-gray-700 mb-1">
@@ -88,7 +88,7 @@ const GetInTouchForm = () => {
                                         required
                                         value={form.lastName}
                                         onChange={handleChange}
-                                        className="w-full border border-gray-300 rounded-lg px-4 py-2"/>
+                                        className="w-full border outline-blue-700 border-gray-300 rounded-lg px-4 py-2"/>
                                 </div>
                                 <div className="md:col-span-2">
                                     <label className="block font-medium text-gray-700 mb-1">
@@ -100,7 +100,7 @@ const GetInTouchForm = () => {
                                         required
                                         value={form.phone}
                                         onChange={handleChange}
-                                        className="w-full border border-gray-300 rounded-lg px-4 py-2"/>
+                                        className="w-full border outline-blue-700 border-gray-300 rounded-lg px-4 py-2"/>
                                 </div>
                             </div>
                         </ScrollInView>
@@ -119,7 +119,7 @@ const GetInTouchForm = () => {
                                         required
                                         value={form.company}
                                         onChange={handleChange}
-                                        className="w-full border border-gray-300 rounded-lg px-4 py-2"/>
+                                        className="w-full outline-blue-700 border border-gray-300 rounded-lg px-4 py-2"/>
                                 </div>
                                 <div>
                                     <label className="block font-medium text-gray-700 mb-1">
@@ -131,19 +131,24 @@ const GetInTouchForm = () => {
                                         required
                                         value={form.state}
                                         onChange={handleChange}
-                                        className="w-full border border-gray-300 rounded-lg px-4 py-2"/>
+                                        className="w-full outline-blue-700 border border-gray-300 rounded-lg px-4 py-2"/>
                                 </div>
                                 <div className="md:col-span-2">
                                     <label className="block font-medium text-gray-700 mb-1">
                                         How many clients are you currently serving?*
                                     </label>
-                                    <input
-                                        type="text"
+                                    <select
                                         name="clients"
                                         required
                                         value={form.clients}
                                         onChange={handleChange}
-                                        className="w-full border border-gray-300 rounded-lg px-4 py-2"/>
+                                        className="w-full border outline-blue-700 border-gray-300 rounded-lg px-4 py-2">
+                                        <option value="">Select</option>
+                                        <option value="Small Agencies">Small Agencies (Up to 15 Clients)</option>
+                                        <option value="Medium Agencies">Medium Agencies (15 – 500 Clients)</option>
+                                        <option value="Large Agencies">Large Agencies (500 – 1,000 Clients)</option>
+                                        <option value="Enterprise Agencies">Enterprise Agencies (1,000+ Clients)</option>
+                                    </select >
                                 </div>
                                 <div className="md:col-span-2">
                                     <label className="block font-medium text-gray-700 mb-1">
@@ -154,7 +159,7 @@ const GetInTouchForm = () => {
                                         required
                                         value={form.licensed}
                                         onChange={handleChange}
-                                        className="w-full border border-gray-300 rounded-lg px-4 py-2">
+                                        className="w-full border  outline-blue-700 border-gray-300 rounded-lg px-4 py-2">
                                         <option value="">Select</option>
                                         <option value="yes">Yes</option>
                                         <option value="no">No</option>

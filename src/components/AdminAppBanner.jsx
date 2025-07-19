@@ -14,7 +14,7 @@ export const FeaturesBanner = ({bannerBg, heading, description}) => (
                 </p>
             </ScrollInView>
             <ScrollInView className='pt-7' direction="bottom" distance={50} delay={0.4}>
-                <Link to='/demo' className='px-6 py-3 font-bold text-[16px] text-white border-4 rounded-sm border-blue-900 bg-blue-800 cursor-pointer hover:bg-white hover:text-gray-700 transition-all duration-300'>
+                <Link to='/demo#getStarted' className='px-6 py-3 font-bold text-[16px] text-white border-4 rounded-sm border-blue-900 bg-blue-800 cursor-pointer hover:bg-white hover:text-gray-700 transition-all duration-300'>
                     Get Started
                     <ArrowForwardIcon className='pl-1' />
                 </Link>

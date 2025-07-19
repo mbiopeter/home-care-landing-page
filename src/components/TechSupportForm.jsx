@@ -44,14 +44,7 @@ const TechSupportForm = () => {
                     <div>
                         <label>Software Product Inquiry:</label><br />
                         <div className="pl-4 pt-2 space-y-2">
-                            <div><input type="radio" name="product" /> GSE - General Structural Engineering</div>
-                            <div><input type="radio" name="product" /> Petroleum Structural Engineering® (PSE)</div>
-                            <div><input type="radio" name="product" /> Telecom Software</div>
-                            <div><input type="radio" name="product" /> BSE - Bridge Structural Engineering</div>
-                            <div><input type="radio" name="product" /> HSE - Highway Sign Structural Engineering</div>
-                            <div><input type="radio" name="product" /> Steel-Wood Bridge (SWB)</div>
-                            <div><input type="radio" name="product" /> Virtual Tower Structures® (VTS)</div>
-                            <div><input type="radio" name="product" /> Engineering Calculators</div>
+                            <div><input type="radio" name="product" /> CllockInCare Software</div>
                         </div>
                     </div>
 

@@ -8,10 +8,44 @@ import { Link } from 'react-router-dom';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import homecare1 from '../assets/homecare1.jpg';
 import MenuIcon from '@mui/icons-material/Menu';
+import CallIcon from '@mui/icons-material/Call';
 
 const menuItems = [
     { title: 'Why Clockincare',route:'/' }, { title: 'Solutions', route:'/solutions/agency' }, { title: 'Featutes', route:'/features' },{title:'Pricing',route:'/pricing'}, { title: 'Resources',route:'/resources' }, { title: 'Company',route:'/company'}
 ];
+
+const CompanyDesc = () => {
+    return (
+        <div className=" hidden lg:flex flex-col gap-6 p-6 bg-white ">
+            <span className="text-2xl font-semibold text-gray-800">About Our Company</span>
+
+            <div className="text-gray-600 text-sm leading-relaxed">
+                <h3 className="font-medium text-base text-gray-700 mb-1">Office Address</h3>
+                <p>
+                    1234 Main Street<br />
+                    San Francisco, CA 94105<br />
+                    United States
+                </p>
+            </div>
+
+            {/* Call Button */}
+            <a
+                href="tel:+18001234567"
+                className="hover:no-underline  flex items-center justify-center gap-2 bg-gradient-to-r from-green-600 to-green-700 text-white font-medium py-2.5 px-5 rounded-lg shadow-md transition-all duration-300">
+                <CallIcon fontSize="small" />
+                <span>Call Us: +1 (800) 123-4567</span>
+            </a>
+
+            {/* Request a Demo Button */}
+            <Link
+                to="/demo#getStarted"
+                className="no-underline inline-block text-center bg-gradient-to-r from-blue-700 to-blue-800 text-white font-semibold py-2.5 px-6 rounded-lg shadow-md transition-all duration-300">
+                    Schedule a Demo
+            </Link>
+        </div>
+    );
+};
+
 
 const upbarData = {
     'Why Clockincare': [
@@ -309,8 +343,7 @@ const Upbar = ({ visible }) => {
                                 placeholder='Search...'
                                 className='text-gray-700 outline-none text-[15px] px-4 py-2 bg-white w-[90%] placeholder:text-gray-700'
                                 value={searchTerm}
-                                onChange={handleSearchChange}
-                            />
+                                onChange={handleSearchChange}/>
                             <button className='text-[15px] border-l border-l-green-700 py-2 text-white font-bold w-[10%] bg-blue-900'>
                                 Search
                             </button>
@@ -342,7 +375,7 @@ const Upbar = ({ visible }) => {
                 ) : (
                     <>
                         <div className="flex space-x-3 items-center">
-                            <Link to='/demo' className="bg-gray-700 hover:bg-blue-900 text-white px-4 py-2 text-[14px]">
+                            <Link to='/demo#getStarted' className="bg-gray-700 hover:bg-blue-900 text-white px-4 py-2 text-[14px]">
                                 REQUEST A DEMO
                             </Link>
                             <Link to="/webiners" className="text-gray-700 text-[16px] hover:underline">WEBINARS</Link>
@@ -373,8 +406,7 @@ const Upbar = ({ visible }) => {
                             key={index}
                             className="flex h-full py-3 items-center space-x-[2px] cursor-pointer hover:text-blue-700 relative"
                             onMouseEnter={() => setActiveMenu(item.title)}
-                            onMouseLeave={() => setActiveMenu(null)}
-                        >
+                            onMouseLeave={() => setActiveMenu(null)}>
                             <Link to={item.route}>{item.title}</Link>
                             {item.title !== 'Resources'  && (
                                 <KeyboardArrowDownIcon sx={{ fontSize: 18 }} />
@@ -402,9 +434,7 @@ const Upbar = ({ visible }) => {
     );
 };
 
-
 export default Upbar;
-
 
 const WhyClockInCare = () => {
     const solutions = [
@@ -957,6 +987,7 @@ const Pricing = () => {
         </div>
     );
 };
+
 const Company = () => {
     const companySections = [
         {
@@ -971,10 +1002,6 @@ const Company = () => {
             route: "/company"
         },
         {
-            title: "Press Releases",
-            route: "/press-release"
-        },
-        {
             title: "Careers",
             desc: [
                 { desc: "What Is ClockInCare?", route: "/careers#whatIsClockInCare" },
@@ -987,6 +1014,9 @@ const Company = () => {
         },
         {
             title: "Contact Us",
+            desc:[
+                {desc:<CompanyDesc />,route:'#'}
+            ],
             route: "/contact"
         },
     ];
@@ -1005,7 +1035,7 @@ const Company = () => {
     });
 
     return (
-        <div className='w-full max-h-[80vh] py-7 gap-5 px-15 flex flex-row'>
+        <div className='w-full py-7 gap-5 px-15 flex flex-row'>
             {/* Left Navigation */}
             <div className='border-r w-1/4 flex flex-col gap-1 border-r-gray-500'>
                 <div className='pb-4'>
@@ -1032,15 +1062,18 @@ const Company = () => {
             </div>
 
             {/* Center Detail Section */}
-            <div className='w-1/2'>
+            <div className='max-w-1/2'>
                 {Array.isArray(activeCompanySection.desc) && (
-                    <div className='flex flex-col max-h-[40vh] flex-wrap gap-3'>
+                    <div className='flex flex-col max-h-auto flex-wrap gap-3'>
                         <div className='pb-4'>
                             <span className='text-[14px] text-gray-700'>{activeCompanySection.title}</span>
                         </div>
-                        {activeCompanySection.desc.map((item, index) => (
+                        {activeCompanySection.title === 'Contact Us' && activeCompanySection.desc.map((item, index) => (
+                            <CompanyDesc />
+                        ))}
+                        {activeCompanySection.title !== 'Contact Us' && activeCompanySection.desc.map((item, index) => (
                             <div key={index} className='max-w-1/2'>
-                                <Link to={item.route} className='text-[16px] text-gray-700 hover:underline'>
+                                <Link to={item.route} className='text-[16px] text-gray-700 hover:underline text-nowrap'>
                                     {item.desc}
                                 </Link>
                             </div>

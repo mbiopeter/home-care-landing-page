@@ -20,12 +20,6 @@ const SolutionBanner = () => {
                             ensures compliance, and enhances the quality of care all in real time.
                         </p>
                     </ScrollInView>
-
-                    <ScrollInView direction="bottom" delay={0.6}>
-                        <button className="bg-white text-purple-700 px-6 py-3 font-semibold rounded hover:bg-gray-100 transition">
-                            Explore Our Solutions
-                        </button>
-                    </ScrollInView>
                 </div>
 
                 {/* Highlighted Features */}

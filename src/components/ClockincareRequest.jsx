@@ -60,27 +60,7 @@ const ClockincareRequest = () => {
                             <div className="space-y-1">
                                 <div>
                                     <input type="radio" name="product" /> 
-                                    <span className="ml-2">Care Management</span>
-                                </div>
-                                <div>
-                                    <input type="radio" name="product" /> 
-                                    <span className="ml-2">Scheduling & Visits</span>
-                                </div>
-                                <div>
-                                    <input type="radio" name="product" /> 
-                                    <span className="ml-2">Billing & Payroll</span>
-                                </div>
-                                <div>
-                                    <input type="radio" name="product" /> 
-                                    <span className="ml-2">Electronic Visit Verification (EVV)</span>
-                                </div>
-                                <div>
-                                    <input type="radio" name="product" /> 
-                                    <span className="ml-2">Clinical Documentation</span>
-                                </div>
-                                <div>
-                                    <input type="radio" name="product" /> 
-                                    <span className="ml-2">Family Portal</span>
+                                    <span className="ml-2">ClockInSoftware</span>
                                 </div>
                             </div>
                         </div>
@@ -92,8 +72,7 @@ const ClockincareRequest = () => {
 
                         <button
                             type="submit"
-                            className="w-full bg-blue-600 text-white p-3 hover:bg-blue-700 transition"
-                        >
+                            className="w-full bg-blue-600 text-white p-3 hover:bg-blue-700 transition">
                             SEND REQUEST
                         </button>
                     </form>

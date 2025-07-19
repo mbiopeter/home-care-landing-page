@@ -3,6 +3,7 @@ import ApartmentIcon from '@mui/icons-material/Apartment';
 import DomainIcon from '@mui/icons-material/Domain';
 import BusinessIcon from '@mui/icons-material/Business';
 import CorporateFareIcon from '@mui/icons-material/CorporateFare';
+import { Link } from 'react-router-dom';
 
 const agencyPlans = [
     {
@@ -58,9 +59,9 @@ const AgencyPlans = () => {
                                 <p className="text-sm text-gray-500 mb-3 text-center">{plan.range}</p>
                                 <p className="text-gray-600 text-sm mb-6 text-center flex-grow">{plan.description}</p>
                                 <div className="mt-auto text-center">
-                                    <button className="bg-blue-600 cursor-pointer text-white py-2 px-4 rounded hover:bg-blue-700 transition">
+                                    <Link to='#getStarted' className="bg-blue-600 cursor-pointer text-white py-2 px-4 rounded hover:bg-blue-700 transition">
                                         Request a Quote
-                                    </button>
+                                    </Link>
                                 </div>
                             </div>
                         </ScrollInView>

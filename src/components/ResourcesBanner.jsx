@@ -1,6 +1,7 @@
 import ScrollInView from './ScrollView';
 import { CheckCircleOutline } from '@mui/icons-material';
 import bannerBg from '../assets/resourcesBanner.jpg';
+import { Link } from 'react-router-dom';
 
 const ResourcesBanner = () => {
     return (
@@ -23,9 +24,9 @@ const ResourcesBanner = () => {
                     </ScrollInView>
 
                     <ScrollInView direction="bottom" delay={0.6}>
-                        <button className="bg-white text-purple-700 px-6 py-3 font-semibold rounded hover:bg-gray-100 transition">
+                        <Link to='/blogs' className="bg-white text-purple-700 px-6 py-3 font-semibold rounded hover:bg-gray-100 transition">
                             Browse Resources
-                        </button>
+                        </Link>
                     </ScrollInView>
                 </div>
 

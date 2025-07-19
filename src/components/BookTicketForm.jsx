@@ -66,14 +66,7 @@ const BookTicketForm = () => {
                         <label className="block mb-4 font-medium">Software Product</label>
                         <div className="space-y-3 pl-3">
                             {[
-                                'GSE – General Structural Engineering',
-                                'PSE – Petroleum Structural Engineering',
-                                'Telecom Software',
-                                'BSE – Bridge Structural Engineering',
-                                'ISE – Industrial Structural Engineering',
-                                'SWB – Steel-Wood Bridge',
-                                'VTS – Virtual Tower Structures',
-                                'Engineering Calculators',
+                                'ClockInCare Software',
                             ].map((label, index) => (
                                 <div key={index}>
                                     <input
