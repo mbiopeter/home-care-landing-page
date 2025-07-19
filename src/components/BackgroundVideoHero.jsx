@@ -14,19 +14,17 @@ import CallIcon from '@mui/icons-material/Call';
 const SupportFloatingButton = () => {
     return (
         <div className="flex md:hidden w-full justify-end">
-            <button className="w-60 flex justify-center">
+            <button className="flex justify-center">
                 <a
                     href="tel:+18001234567"
-                    className="flex items-center space-x-2 bg-green-600 hover:bg-white hover:text-black text-white font-semibold py-2 px-4 rounded-sm shadow-lg transition duration-300">
-                    <CallIcon />
-                    <span className="inline">+1 (800) 123-4567</span>
+                    className="text-[10px] flex items-center bg-green-600 hover:bg-white hover:text-black text-white font-semibold p-2 shadow-lg transition duration-300">
+                    Call Us: <CallIcon style={{fontSize:15}} />
+                    <span className="inline text-[10px]">+1 (800) 123-4567</span>
                 </a>
             </button>
         </div>
     );
 };
-
-
 
 const BackgroundVideoHero = () => {
         
@@ -42,9 +40,13 @@ const BackgroundVideoHero = () => {
     return (
         <div className="relative w-full h-[80vh] lg:h-[100vh] ">
             <video className="absolute top-0 left-0 w-full h-full object-cover" src={video} autoPlay loop muted playsInline />
-            <div className="absolute lg:pt-5 top-0 z-1 pr-5 pl-5 md:pl-10 lg:pl-20 lg:pr-0 inset-0  bg-[linear-gradient(to_bottom_right,#1B0352E8,#E7FFF656)]  flex justify-between items-center">
-                <div className="flex flex-col gap-5 lg:max-w-[70%]">
-                    <SupportFloatingButton />
+            <div className="absolute lg:pt-5 top-0 z-1 pr-5 pl-5 md:pl-10 lg:pl-20 lg:pr-0 inset-0  bg-[linear-gradient(to_bottom_right,#1B0352E8,#E7FFF656)] flex justify-between items-center">
+                <div className="flex w-full flex-col gap-5 lg:max-w-[70%]">
+
+                    <ScrollInView className="absolute right-1 top-16" direction="right">
+                        <SupportFloatingButton />
+                    </ScrollInView>
+                    
                     <ScrollInView direction="left">
                         <h1 className="text-white font-bold text-[22px] md:text-[40px] lg:text-[50px]">
                             A powerful, scalable home care platform Designed to help care sheduling providers stay ahead with flexible features that evolve with your agency.
@@ -75,6 +77,7 @@ const BackgroundVideoHero = () => {
         </div>
     );
 };
+
 
 export default BackgroundVideoHero;
 

@@ -16,7 +16,7 @@ const menuItems = [
 
 const CompanyDesc = () => {
     return (
-        <div className=" hidden lg:flex flex-col gap-6 p-6 bg-white ">
+        <div className="flex flex-col gap-6 p-6 bg-white ">
             <span className="text-2xl font-semibold text-gray-800">About Our Company</span>
 
             <div className="text-gray-600 text-sm leading-relaxed">
@@ -224,10 +224,6 @@ const upbarData = {
             route: "/company"
         },
         {
-            title: "Press Releases",
-            route: "/press-release"
-        },
-        {
             title: "Careers",
             desc: [
                 { desc: "What Is ClockInCare?", route: "/careers#whatIsClockInCare" },
@@ -240,6 +236,9 @@ const upbarData = {
         },
         {
             title: "Contact Us",
+            desc:[
+                {desc:<CompanyDesc />,route:'#'}
+            ],
             route: "/contact"
         },
     ]
@@ -1175,7 +1174,7 @@ const MobileUpBar = ({ openMenu, setOpenMenu }) => {
             </div>
 
             {/* Mobile Menu */}
-            <div className={`py-3 bg-white overflow-x-hidden px-4 flex flex-col transition-all duration-500 ${openMenu ? "w-full h-[85vh] overflow-y-auto" : "w-0 opacity-0 h-0"}`}>
+            <div className={`py-0 bg-white overflow-x-hidden px-4 flex flex-col transition-all duration-500 ${openMenu ? "w-full h-[85vh] overflow-y-auto" : "w-0 opacity-0 h-0"}`}>
                 {Object.entries(filteredData).map(([menuTitle, submenuItems]) => (
                     <div key={menuTitle} className="flex flex-col">
                         <div className="py-2 border-b flex items-center justify-between border-gray-200">
