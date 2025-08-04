@@ -247,19 +247,20 @@ const upbarData = {
 const getAllRoutes = () => {
     let allRoutes = [];
 
-    // From upbarData
     Object.entries(upbarData).forEach(([section, items]) => {
         items.forEach(item => {
             allRoutes.push({ label: item.title, route: item.route });
+
             if (item.desc) {
                 item.desc.forEach(sub => {
-                    allRoutes.push({ label: sub.desc, route: sub.route });
+                    if (typeof sub.desc === 'string') {
+                        allRoutes.push({ label: sub.desc, route: sub.route });
+                    }
                 });
             }
         });
     });
 
-    // Extra routes from App.jsx that are not in upbarData
     const extraRoutes = [
         { label: "Admin App", route: "/admin-app" },
         { label: "Billing", route: "/billing" },
@@ -293,7 +294,6 @@ const getAllRoutes = () => {
 
     return [...allRoutes, ...extraRoutes];
 };
-
 const Upbar = ({ visible }) => {
     const [activeMenu, setActiveMenu] = useState(null);
     const [isSearch, setIsSearch] = useState(false);
@@ -1116,7 +1116,7 @@ const MobileUpBar = ({ openMenu, setOpenMenu }) => {
             const filteredItems = items
                 .map((item) => {
                     const matchesSub = item.desc?.filter((d) =>
-                        d.desc.toLowerCase().includes(searchQuery)
+                        typeof d.desc === "string" && d.desc.toLowerCase().includes(searchQuery)
                     );
                     const isItemMatch = item.title.toLowerCase().includes(searchQuery);
 
