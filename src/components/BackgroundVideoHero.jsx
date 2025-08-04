@@ -107,6 +107,32 @@ const scrollItems = [
         link: "/blogs",
         linkText: "See what’s new"
     },
+    {
+        type: "Blog",
+        title: "Top 5 Technology Trends Impacting Home Care Agencies in 2024.",
+        link: "/blogs",
+        linkText: "Explore trends"
+    },
+    
+    {
+        type: "Update",
+        title: "New Features: Voice Notes, Task Templates, and More!",
+        link: "/blogs",
+        linkText: "See what’s new"
+    },
+    {
+        type: "Blog",
+        title: "Top 5 Technology Trends Impacting Home Care Agencies in 2024.",
+        link: "/blogs",
+        linkText: "Explore trends"
+    },
+    
+    {
+        type: "Update",
+        title: "New Features: Voice Notes, Task Templates, and More!",
+        link: "/blogs",
+        linkText: "See what’s new"
+    },
 ];
 
 
@@ -114,6 +140,7 @@ const scrollItems = [
 const ScrollableContainer = () => {
     const scrollRef = useRef(null);
     const [scrollDir, setScrollDir] = useState('right');
+    const scrollDistance = 300;
 
     const scrollByDistance = (distance, direction) => {
         setScrollDir(direction);
@@ -125,18 +152,48 @@ const ScrollableContainer = () => {
         }
     };
 
+    useEffect(() => {
+        const interval = setInterval(() => {
+            if (scrollRef.current) {
+                const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+                const maxScrollLeft = scrollWidth - clientWidth;
+
+                // Reverse direction if we reach an end
+                if (scrollLeft + scrollDistance >= maxScrollLeft) {
+                    setScrollDir('left');
+                    scrollByDistance(-scrollDistance, 'left');
+                } else if (scrollLeft <= 0 && scrollDir === 'left') {
+                    setScrollDir('right');
+                    scrollByDistance(scrollDistance, 'right');
+                } else {
+                    const dir = scrollDir === 'right' ? scrollDistance : -scrollDistance;
+                    scrollByDistance(dir, scrollDir);
+                }
+            }
+        }, 5000); // 5 seconds
+
+        return () => clearInterval(interval);
+    }, [scrollDir]);
+
     return (
         <div className="absolute w-[90vw] z-20 bg-white rounded-sm shadow -bottom-25 left-[5vw] flex items-center p-4 overflow-x-hidden">
-            <ChevronLeftIcon onClick={() => scrollByDistance(-300, 'left')} className="cursor-pointer text-gray-700 hover:text-gray-900 mr-2 w-6 h-6"/>
+            <ChevronLeftIcon
+                onClick={() => scrollByDistance(-scrollDistance, 'left')}
+                className="cursor-pointer text-gray-700 hover:text-gray-900 mr-2 w-6 h-6"
+            />
 
-            <div ref={scrollRef} className="flex  overflow-x-hidden scrollbar-hide w-full">
+            <div
+                ref={scrollRef}
+                className="flex overflow-x-auto md:overflow-hidden scrollbar-hide w-full scroll-smooth touch-auto"
+            >
                 {scrollItems.map((item, index) => (
                     <ScrollInView
-                    key={index}
-                    direction={scrollDir}
-                    distance={100}
-                    delay={0.05 + index * 0.05}
-                    triggerOnce={false}>
+                        key={index}
+                        direction={scrollDir}
+                        distance={100}
+                        delay={0.05 + index * 0.05}
+                        triggerOnce={false}
+                    >
                         <div className="flex-shrink-0 w-[82vw] md:w-71 p-4 shadow-lg border border-gray-100 transition hover:shadow-md bg-white h-full">
                             <p className="text-xs text-gray-500 mb-1">{item.type}</p>
                             <h3 className="font-semibold text-gray-800 mb-2">
@@ -149,8 +206,12 @@ const ScrollableContainer = () => {
                     </ScrollInView>
                 ))}
             </div>
-    
-            <ChevronRightIcon onClick={() => scrollByDistance(300, 'right')} className="cursor-pointer text-gray-700 hover:text-gray-900 ml-2 w-6 h-6"/>
+
+            <ChevronRightIcon
+                onClick={() => scrollByDistance(scrollDistance, 'right')}
+                className="cursor-pointer text-gray-700 hover:text-gray-900 ml-2 w-6 h-6"
+            />
         </div>
     );
 };
+
