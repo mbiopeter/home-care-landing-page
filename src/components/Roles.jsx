@@ -160,15 +160,6 @@ const LeftRoleContainer = ({ data, alignment, bg, text }) => {
                                 </ul>
                             ))}
                     </ScrollInView>
-
-                    <ScrollInView direction="bottom" delay={data.delay + 0.2} distance={50}>
-                        <button
-                            className={`mt-4 cursor-pointer border-2 border-green-950 px-10 py-3 ${
-                                bg === 'bg-green-600' ? 'bg-blue-600' : 'bg-green-600'
-                            } text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition duration-500`}>
-                            Ready To Learn More ?
-                        </button>
-                    </ScrollInView>
                 </div>
 
                 {/* Right - Image Column */}
@@ -227,12 +218,6 @@ const RightRoleContainer = ({ data, alignment, bg, text }) => {
                                 </ul>
                             </ScrollInView>
                         )}
-
-                        <ScrollInView direction="bottom" delay={data.delay + 0.2} distance={50}>
-                            <button className="mt-4 px-10 py-3 font-semibold text-white transition duration-500 bg-green-600 border-2 border-green-950 rounded-sm hover:bg-white hover:text-gray-700">
-                                Ready To Learn More ?
-                            </button>
-                        </ScrollInView>
                     </div>
             </div>
         </div>

@@ -121,12 +121,6 @@ const LeftPayerContainer = ({ data, alignment, bg, text }) => {
                             </div>
                         </ScrollInView>
                     )}
-
-                    <ScrollInView direction="bottom" delay={data.delay + 0.4} distance={50}>
-                        <button className={`mt-6 border-2 border-green-950 px-10 py-3 ${bg === 'bg-green-600' ? 'bg-blue-600' : 'bg-green-600'} text-white rounded-sm font-semibold hover:bg-white hover:text-gray-700 transition duration-500`}>
-                            Ready To Learn More ?
-                        </button>
-                    </ScrollInView>
                 </div>
 
                 {/* Image Column - on the right */}
@@ -164,12 +158,6 @@ const RightPayerContainer = ({ data, alignment, bg, text }) => {
                                 <ListItem key={idx} item={item} textClass={text} />
                             ))}
                         </div>
-                    </ScrollInView>
-
-                    <ScrollInView direction="bottom" distance={50} delay={data.delay + 0.4}>
-                        <button className="mt-6 px-10 py-3 font-semibold text-white transition duration-500 bg-green-600 border-2 border-green-950 rounded-sm hover:bg-white hover:text-gray-700">
-                            Ready To Learn More ?
-                        </button>
                     </ScrollInView>
                 </div>
             </div>

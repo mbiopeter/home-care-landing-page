@@ -1177,12 +1177,10 @@ const MobileUpBar = ({ openMenu, setOpenMenu }) => {
             <div className={`py-0 bg-white overflow-x-hidden px-4 flex flex-col transition-all duration-500 ${openMenu ? "w-full h-[85vh] overflow-y-auto" : "w-0 opacity-0 h-0"}`}>
                 {Object.entries(filteredData).map(([menuTitle, submenuItems]) => (
                     <div key={menuTitle} className="flex flex-col">
-                        <div className="py-2 border-b flex items-center justify-between border-gray-200">
+                        <div className="py-2 border-b flex items-center justify-between border-gray-200" onClick={() => toggleExpand(menuTitle)}>
                             <span className="text-[16px] text-gray-700">{menuTitle}</span>
                             <div
-                                onClick={() => toggleExpand(menuTitle)}
-                                className={`${expanded[menuTitle] ? "bg-blue-900 text-white" : "text-gray-400 bg-gray-100"} w-8 h-8 border border-gray-200 flex items-center justify-center cursor-pointer rounded-sm text-[20px]`}
-                            >
+                                className={`${expanded[menuTitle] ? "bg-blue-900 text-white" : "text-gray-700 bg-gray-100"} w-8 h-8 border border-gray-300 flex items-center justify-center cursor-pointer rounded-sm text-[20px]`}>
                                 {expanded[menuTitle] ? "-" : "+"}
                             </div>
                         </div>
@@ -1190,14 +1188,13 @@ const MobileUpBar = ({ openMenu, setOpenMenu }) => {
                         {expanded[menuTitle] &&
                             submenuItems.map((submenu, idx) => (
                                 <div key={submenu.title + idx} className="flex flex-col">
-                                    <div className="py-2 ml-4 border-b flex items-center justify-between border-gray-200">
-                                        <Link onClick={() => setOpenMenu(false)} to={submenu.route} className="text-[16px] text-gray-700">
+                                    <div className="py-2 ml-4 border-b flex items-center justify-between border-gray-200" onClick={() => toggleExpandSubMenu(submenu.title)}>
+                                        <Link onClick={() => setOpenMenu(false)} to={submenu.route} className="text-[16px] text-blue-900">
                                             {submenu.title}
                                         </Link>
                                         {submenu.desc && (
                                             <div
-                                                onClick={() => toggleExpandSubMenu(submenu.title)}
-                                                className="text-gray-400 bg-gray-100 w-8 h-8 border border-gray-200 flex items-center justify-center cursor-pointer rounded-sm text-[20px]"
+                                                className="text-gray-700 bg-gray-100 w-8 h-8 border border-gray-300 flex items-center justify-center cursor-pointer rounded-sm text-[20px]"
                                             >
                                                 {expandedSubMenu[submenu.title] ? "-" : "+"}
                                             </div>
@@ -1208,7 +1205,7 @@ const MobileUpBar = ({ openMenu, setOpenMenu }) => {
                                         expandedSubMenu[submenu.title] &&
                                         submenu.desc.map((descItem, subIdx) => (
                                             <div key={descItem.route + subIdx} className="py-2 ml-8 border-b border-gray-200">
-                                                <Link onClick={() => setOpenMenu(false)} to={descItem.route} className="text-[15px] text-gray-700">
+                                                <Link onClick={() => setOpenMenu(false)} to={descItem.route} className="text-[15px] text-blue-900">
                                                     {descItem.desc}
                                                 </Link>
                                             </div>

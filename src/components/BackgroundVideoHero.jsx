@@ -137,10 +137,23 @@ const scrollItems = [
 
 
 
+
 const ScrollableContainer = () => {
     const scrollRef = useRef(null);
     const [scrollDir, setScrollDir] = useState('right');
-    const scrollDistance = 300;
+
+    const getScrollDistance = () => {
+        if (!scrollRef.current) return 0;
+        const containerWidth = scrollRef.current.clientWidth;
+        return containerWidth / getItemsPerView();
+    };
+
+    const getItemsPerView = () => {
+        const width = window.innerWidth;
+        if (width >= 1024) return 4;
+        if (width >= 768) return 2;
+        return 1;                   
+    };
 
     const scrollByDistance = (distance, direction) => {
         setScrollDir(direction);
@@ -154,23 +167,23 @@ const ScrollableContainer = () => {
 
     useEffect(() => {
         const interval = setInterval(() => {
+            const distance = getScrollDistance();
             if (scrollRef.current) {
                 const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
                 const maxScrollLeft = scrollWidth - clientWidth;
 
-                // Reverse direction if we reach an end
-                if (scrollLeft + scrollDistance >= maxScrollLeft) {
+                if (scrollLeft + distance >= maxScrollLeft) {
                     setScrollDir('left');
-                    scrollByDistance(-scrollDistance, 'left');
+                    scrollByDistance(-distance, 'left');
                 } else if (scrollLeft <= 0 && scrollDir === 'left') {
                     setScrollDir('right');
-                    scrollByDistance(scrollDistance, 'right');
+                    scrollByDistance(distance, 'right');
                 } else {
-                    const dir = scrollDir === 'right' ? scrollDistance : -scrollDistance;
+                    const dir = scrollDir === 'right' ? distance : -distance;
                     scrollByDistance(dir, scrollDir);
                 }
             }
-        }, 5000); // 5 seconds
+        }, 5000);
 
         return () => clearInterval(interval);
     }, [scrollDir]);
@@ -178,7 +191,7 @@ const ScrollableContainer = () => {
     return (
         <div className="absolute w-[90vw] z-20 bg-white rounded-sm shadow -bottom-25 left-[5vw] flex items-center p-4 overflow-x-hidden">
             <ChevronLeftIcon
-                onClick={() => scrollByDistance(-scrollDistance, 'left')}
+                onClick={() => scrollByDistance(-getScrollDistance(), 'left')}
                 className="cursor-pointer text-gray-700 hover:text-gray-900 mr-2 w-6 h-6"
             />
 
@@ -194,7 +207,7 @@ const ScrollableContainer = () => {
                         delay={0.05 + index * 0.05}
                         triggerOnce={false}
                     >
-                        <div className="flex-shrink-0 w-[82vw] md:w-71 p-4 shadow-lg border border-gray-100 transition hover:shadow-md bg-white h-full">
+                        <div className="flex-shrink-0 w-[82vw] md:w-[45vw] lg:w-[22vw] p-4 shadow-lg border border-gray-100 transition hover:shadow-md bg-white h-full">
                             <p className="text-xs text-gray-500 mb-1">{item.type}</p>
                             <h3 className="font-semibold text-gray-800 mb-2">
                                 {item.title}
@@ -208,10 +221,9 @@ const ScrollableContainer = () => {
             </div>
 
             <ChevronRightIcon
-                onClick={() => scrollByDistance(scrollDistance, 'right')}
+                onClick={() => scrollByDistance(getScrollDistance(), 'right')}
                 className="cursor-pointer text-gray-700 hover:text-gray-900 ml-2 w-6 h-6"
             />
         </div>
     );
 };
-
